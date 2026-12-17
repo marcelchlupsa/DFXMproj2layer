@@ -1,0 +1,15 @@
+*
+!*/
+!*.py
+!*.md
+!*.png
+!*.pdf
+!requirements-*.txt
+!dfxm.ps1
+!.vscode/tasks.json
+!s05_hidden/audit
+data/
+.dfxm/
+.venv*/
+__pycache__/
+

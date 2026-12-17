@@ -1,0 +1,112 @@
+"""C1 pilot using D20 peak assignments. Pixel and peak IDs are specific to bin4.h5."""
+from pathlib import Path
+import sys,csv,itertools,json
+out=Path(__file__).resolve().parent
+sys.path.insert(0,str(out.parent/'tf57_slices'))
+from slices import unpack,rate,np,h5py,sparse
+from projection import pr
+path=out.parent/'s05_raw'/'bin4.h5'
+def table(name,rows):
+    with (out/name).open('x',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+def field(a):
+    return np.asarray(a.argmax(axis=1)).ravel()
+with h5py.File(path) as h:
+    assert h.attrs['complete']
+    P=h['measurement/peaks'][:]
+    assignment=unpack(h['measurement/native'])
+    obs=unpack(h['measured']).toarray()
+    model=unpack(h['prediction']).toarray()
+    layer_maps=unpack(h['by_layer'])
+    mask=h['train'][:]|h['test'][:]
+    xy=h['phi_mu'][:].reshape(2,-1).T
+    rg=h['row_gain'][:]
+    layers=h['layers'][:]
+    groups=[h[f'L{i}'] for i in layers]
+    S=np.concatenate([g['peaks'][:] for g in groups])
+    A=sparse.vstack([unpack(g['angular']) for g in groups]).tocsr()
+    F=sparse.vstack([unpack(g['footprint']) for g in groups]).tocsc()
+    sy=np.concatenate([g['peaks']['pixel']//g.attrs['width']+g.attrs['row_start'] for g in groups])
+    sx=S['pixel']%256
+    assert np.allclose((F.T@A).toarray(),model)
+n=len(P);m=len(S)
+L=S['layer'].astype(int)
+pos=P['pixel']
+row=98+pos//252;col=2+pos%252
+label=np.full(obs.shape,-1,dtype=int)
+ii,jj=assignment.nonzero()
+label[pos[ii],jj]=ii
+assert np.array_equal(label>=0,obs>0)
+assert np.allclose(assignment.data/float(pr['exposure_s']),obs[pos[ii],jj])
+peak=field(assignment);speak=field(A)
+meas=rate(assignment[:,mask])/float(pr['exposure_s'])
+tallest=P['sample_max']==obs.max(1)[pos]*float(pr['exposure_s'])
+tallest=np.isclose(P['sample_max'],obs.max(1)[pos]*float(pr['exposure_s']),rtol=1e-10)
+eligible=(P['support']>=3)&(~P['edge'])&(meas>0)&mask[peak]
+valid=(S['support']>=3)&(~S['edge'])&(rate(A)>0)
+dist=lambda u,v:np.linalg.norm(u-v,axis=-1)
+sep=dist(xy[peak],xy[obs.argmax(1)[pos]])
+def pairs(shift=0):
+    # For controls, use source column x+shift with the same destination row.
+    f=F.tocoo()
+    a,b,v=f.row,f.col,f.data
+    inside=(b%252-shift>=0)&(b%252-shift<252)&(v>0)
+    a,b,v=a[inside],b[inside]-shift,v[inside]
+    ang=A[a].tocoo()
+    p=label[b[ang.row],ang.col]
+    sel=(p>=0)&(ang.data>0)
+    z=ang.row[sel]
+    w=sparse.csr_matrix((v[z]*ang.data[sel],(p[sel],a[z])),shape=(n,m)).tocoo()
+    p,s,y=w.row,w.col,w.data
+    d=dist(P['center_deg'][p],S['center_deg'][s])
+    has_top=label[pos[p],speak[s]]==p
+    ok=valid[s]&eligible[p]
+    near=ok&(d<=.15)
+    def group(r):
+        return np.bincount(p*13+L[s]-24,weights=y*r,minlength=n*13).reshape(n,13)
+    overlap=group(1)
+    screened=group(near)
+    def frac(x):return x/np.maximum(x.sum(1,keepdims=True),1.e-20)
+    screen_share=frac(screened)
+    full_share=frac(overlap)
+    within=y/np.maximum(overlap.sum(1)[p],1e-20)
+    # Branch share falling in a given projection domain.
+    spatial=np.asarray(F[s,pos[p]+shift]).ravel()
+    assert np.all(spatial>0)
+    captured=y/(spatial*rate(A)[s])
+    assert np.all(captured<=1+1e-8)
+    supported=near&has_top&(screen_share[p,L[s]-24]>.10)&(full_share[p,L[s]-24]>.10)&(captured>=.5)
+    good=np.bincount(p[supported],minlength=n)>0
+    return dict(p=p,s=s,y=y,d=d,has_top=has_top,near=near,screened=screened,overlap=overlap,screen_share=screen_share,full_share=full_share,within=within,spatial=spatial,captured=captured,supported=supported,good=good)
+D=pairs()
+assert np.allclose(D['overlap'].sum(1),np.bincount(ii,weights=model[pos[ii],jj],minlength=n))
+secondary=eligible&~tallest
+def one_peak(p,s):
+    return A[s].toarray()[0]*F[s,pos[p]]
+def cos(a,b):
+    return a@b/max(1e-16,np.linalg.norm(a)*np.linalg.norm(b))
+def blends(d=D,gap=.199):
+    # Two distinct native peaks, each making a substantial direct contribution.
+    p,s=d['p'],d['s']
+    sel=eligible[p]&valid[s]&d['has_top']&(d['within']>.10)&(d['captured']>=.5)
+    events=[]
+    for i in np.unique(p[sel]):
+        ids=np.flatnonzero(sel&(p==i))
+        for j,k in itertools.combinations(ids,2):
+            if L[s[j]]==L[s[k]]:continue
+            u,v=sorted([j,k],key=lambda a:dist(xy[peak[i]],xy[speak[s[a]]]))
+            a,b=s[u],s[v]
+            r=dist(S['center_deg'][a],S['center_deg'][b])
+            h=dist(xy[speak[a]],xy[speak[b]])
+            if r<gap or h<gap:continue
+            if dist(xy[peak[i]],xy[speak[a]])>.11 or dist(xy[peak[i]],xy[speak[b]])<.15:continue
+            events.append((int(i),int(u),int(v)))
+    return events
+if __name__=='__main__':
+    print('eligible,secondary,confirmed',eligible.sum(),secondary.sum(),(D['good']&secondary).sum())
+    print('overlap',len(D['p']),'blend candidates',[(g,len(blends(gap=g)),len(set(x[0] for x in blends(gap=g)))) for g in [.149,.199,.249]])
+    for i in np.flatnonzero(pos==627):
+        f=(D['p']==i)&D['supported']
+        print(i,P[i]['local_id'],eligible[i],tallest[i],round(meas[i]),L[D['s'][f]])
+    for i,u,v in blends()[:10]:print(i,col[i],row[i],P[i]['local_id'],L[D['s'][[u,v]]],D['within'][[u,v]])
+
