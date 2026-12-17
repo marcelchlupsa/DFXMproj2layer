@@ -1,22 +1,19 @@
 # Rolling handoff
 
-**2026-12-17 · Stage 0B.1 complete for owner review.** A live ref check confirmed dev at afac2d6 and main and baseline-pre-consolidation at 4f1dd08 locally and on origin. No post-consolidation tag exists. [Workspace audit](audits/stage-0b1.md) · [Products and checksums](audits/stage-0b1-products.md) · [Environment inventory](audits/stage-0b1-environments.md).
+**2026-12-17 · Stage 0B.2 verified. Wait for the owner’s go before 0B.3.** The owner confirmed `PROMOTION VERIFIED`. Codex now runs in the promoted DFXMproj2layer Git root. The [migration audit](audits/stage-0b2.md) records the checks on 320 private copies and the matching 277-file digest. Numerical reproduction remains open.
 
-The [working agreement](../AGENTS.md) adapts PolyProc2 audit, regression and reporting practices. Preserve the four pre-existing documentation edits and new audit files. Static checks identified a single nested Git root, 321 outer-only project files and two path-dependent environments. Older refs allow PDFs. No experimental tests or migration. The owner confirmed PolyProc2 as the sibling name.
+## Where to resume
 
-## Read first
+Read the [working agreement](../AGENTS.md), [decisions D24–D30](DECISIONS.md), [roadmap](ROADMAP.md) and [data contract](DATA_MODEL.md). Work on main only. Keep baseline-pre-consolidation at 4f1dd08. Leave the former darfix workspace inactive. Recovery access needs explicit permission. Stage 0B.4 verification and review precede any milestone tag. Recovery deletion also requires a unique-file audit and separate approval.
 
-1. [Working agreement](../AGENTS.md) and [staged plan](ROADMAP.md). The owner releases small batches. Stage 0B is proposed only. No experimental processing, file moves or push is authorized by this handoff.
-2. [D24–D28](DECISIONS.md) and [evidence guide](reports/README.md). The question is whether keeping multiple populations improves accuracy and representativeness. The original A–C program and S05 evidence remain available.
-3. [Data contract](DATA_MODEL.md) and [PolyProc2 review](INTEROPERABILITY.md). The HDF5 format is a draft. Preserve all ranks and unlinked observations. Keep one result per observation. The future projection operator must handle ray geometry explicitly.
-4. [Literature](LITERATURE.md) and [audit](audits/README.md). Only the bibliography is tracked. Use project-local environments as described in [setup](../SETUP.md).
+Both environments are intentionally absent. Once released, use the [version inventory](audits/stage-0b1-environments.md) and [setup notes](../SETUP.md) to restore project-local CPython 3.11.15 with separate Darfix 7.1.1 and DARLING 2.0.0 environments. Check artifacts, hashes, paths, editor tasks and caches. Isolate historical runs from [preserved products](audits/stage-0b1-products.md). Keep upgrades and algorithm changes separate.
 
-## Scientific state
+**Pending figure.** The owner requested a TF57 redo **8.1** μ–φ mosaicity PNG with the standard Darfix colour scheme and two-dimensional key. The [scan reader](../tf57_match/projection.py) maps the 4×4-binned scan08 signal to measured phi and mu_center. Verify motor order, signs, mask, centroid convention and colour limits against the metadata, [manual](LITERATURE.md) and restored Darfix source before rendering. Keep the detector orientation. Use scan 8.1 alone for this map, separate from the eleven-setting sweep. No new map has been produced.
 
-Use the 2× TF57 redo 8.1 projection and 48 complete sections in samz order. Favor multi-peak layers for validation. Fitted inclination helped on reserved angles. Check the low-support 0–15 layers separately. Sheet thickness remains provisional. No layer match can simply mean a gap in the sampling.
+## Scientific context
 
-S05 found layer support for 86.3% of eligible secondaries under a height-based ranking. Preserve its original definition alongside a future dominant-integral control. Of 37 blend candidates, 11 have strict local paths and three additionally pass both shape checks. Preserve distinct source identities. Neither physical continuity nor α fraction is established.
+The long-term question is whether differences in stored energy help explain subgrain boundary migration during thermal treatment. First, can tracking weaker β 110 populations improve both accuracy and coverage in ex situ CuAlMn projections? Compare whole-distribution COM, dominant integral and linked observations on common and added support. Changing weights between two fixed peaks can move the COM. A switch in dominance can create a jump. Neither effect alone establishes lattice curvature. Keep measured profiles, native DARLING detections, both ranks, ambiguous links and unlinked detections. Distinguish a measured peak, a proposed population and a physical subgrain.
 
-## Next review
-
-Review the proposed 0B.2 promotion of the intact checkout, rollback location, access boundaries, publication safeguards and rebuild plan. No move, installation, commit or scientific rerun is released. Open choices include fixture rights and regression tolerances. Scientific unknowns include axis signs, line thickness, objective acceptance, sampling gaps and identifiable projection derivatives.
+- **Benchmark.** Use the 2× projection and 48 complete sections in measured samz order. Fitted inclination helped on reserved angles. Keep layers 0–15 separate for diagnostics. The provisional 0.5 µm sheet width and roughly 5 µm spacing leave gaps. A missed match can reflect sampling.
+- **[Historical evidence](reports/README.md).** S05 found layer support for 1,168 of 1,354 eligible secondaries (86.3%) using sampled height to define the primary. Of 37 blend candidates, 11 passed the strict path test and three also passed both shape checks. These results leave depth, physical contact and phase fraction unresolved.
+- **[PolyProc2](INTEROPERABILITY.md).** Retain one result per observation. HDF5 exchange remains a draft. Validate a ray-based projection operator before using the shared GND solver. Test relative stored-energy rankings at matched resolution. Distinguish visibility loss from physical consumption during heating.

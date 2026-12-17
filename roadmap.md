@@ -1,5 +1,9 @@
 # TF57 projection and ex situ mosaicity
 
+2026-12-17 · [Stage 0B.2 verified](docs/audits/stage-0b2.md) in the promoted Git root. The owner confirmed the helper result. [D30](docs/DECISIONS.md) records the publication decision. The [handoff](docs/HANDOFF.md) summarizes the research context and pending scan 8.1 figure. Stage 0B.3 awaits explicit release.
+
+2026-12-17 · [Stage 0B.2 transition](docs/audits/stage-0b2.md) prepared on main per [D29](docs/DECISIONS.md). Private copies and the historical 277-file checksum passed. Follow the [handoff](docs/HANDOFF.md) for acceptance at the new root. No new scientific results or Stage 0B.3 release.
+
 2026-12-17 · Adapted [audit and compatibility rules](AGENTS.md) from PolyProc2. [0B.1 inventory](docs/audits/stage-0b1.md) complete. Verified public refs and inventoried the outer products and environment risks. Review 0B.2 before any move. No analysis changes.
 
 **2026-12-17 · Stage 0A.** Use [the staged plan](docs/ROADMAP.md) and [handoff](docs/HANDOFF.md) for current work. The dated A–C log below preserves the original depth question, its priorities and experiment decisions. D24 updates the objective. No later experiments are released.

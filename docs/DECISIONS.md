@@ -34,3 +34,15 @@ PolyProc2 owns phase definitions, dislocation systems, solver and weighting. Kee
 ### D28 · Preserve evidence during consolidation
 
 Keep the original publication checkpoint, experiment directories and scientific decisions. Develop in reviewed increments on dev. Retain private input archives and literature outside publication. Require owner review and regression evidence before any post-consolidation checkpoint.
+
+### D29 · Main and workspace promotion · 2026-12-17
+
+The owner integrated the reviewed work into main at 3c2b868. This supersedes D28's development branch choice. Develop exclusively on main with ordinary commits. Preserve baseline-pre-consolidation at 4f1dd08. Wait for verification and review of Stage 0B.4 before proposing baseline-post-consolidation.
+
+Promote the existing checkout intact as DFXMproj2layer alongside PolyProc2. Keep one active source tree. Preserve the original darfix folder for recovery until Stage 0B.4 passes, remaining unique material is reviewed and the owner separately approves deletion. Rebuild environments in Stage 0B.3. Byte checks during migration cannot establish numerical reproducibility.
+
+### D30 · Verified promotion and handoff · 2026-12-17
+
+[Verification](audits/stage-0b2.md) completes the move in D29. The owner confirmed the helper result and authorized committing and publishing the Stage 0B.2 documentation on main. Stage 0B.3 still needs an explicit go.
+
+Keep the supplementary conversation notes local because they include private paths. Carry the research rationale and outstanding questions into the [handoff](HANDOFF.md) and [roadmap](ROADMAP.md). Use the historical reports for definitions and counts. D24–D27 still govern the science. The discussion introduces no new calibration, source reorganization or experimental result.

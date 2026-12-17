@@ -1,5 +1,9 @@
 # Verification log
 
+## Stage 0B · Workspace consolidation
+
+[0B.2 verified workspace promotion](stage-0b2.md) · [0B.1 inventory](stage-0b1.md) · [Numerical products](stage-0b1-products.md) · [Installed versions](stage-0b1-environments.md). Earlier entries describe the state at the date of each audit.
+
 ## Stage 0A · 2026-12-17
 
 **Starting point.** The existing [DFXMproj2layer repository](https://github.com/marcelchlupsa/DFXMproj2layer) was clean on main at 4f1dd082840e5a73119317810b4774724e581c28. Its single published commit matched origin/main. Remote inspection found main and no tags. The checkout had no untracked or ignored products. The surrounding analysis workspace contains private products and is separate from this checkout.
@@ -16,4 +20,4 @@
 - Reviewed tracked exceptions. The existing public strain report and portable VS Code tasks remain. The text screen for local paths and credential markers matched the public ESRF URL only. This is a limited check. Review staged paths as well as ignore rules because Git continues tracking previously committed files.
 - Compared all 15 paths against the baseline. Only Markdown and .gitignore changed. Preserved original CRLF documents and checked whitespace with Git's cr-at-eol option. No historical results were regenerated. Documentation review cannot validate numerical reproducibility, MATLAB round trips or calibrated projection geometry.
 
-**Next review.** The [0B proposal](../ROADMAP.md#0b--consolidation-proposal) starts with a dependency and reproduction inventory. Keep working-directory assumptions, cache readers and report links visible. Agree on reference fixtures and tolerances before extracting shared code. Verify each migration and seek explicit approval before creating baseline-post-consolidation.
+**Next review.** The [0B proposal](../ROADMAP.md#0b--workspace-consolidation) starts with a dependency and reproduction inventory. Keep working-directory assumptions, cache readers and report links visible. Agree on reference fixtures and tolerances before extracting shared code. Verify each migration and seek explicit approval before creating baseline-post-consolidation.

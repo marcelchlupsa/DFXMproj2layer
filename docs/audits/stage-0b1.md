@@ -58,7 +58,7 @@ Keep private copies outside the checkout until a persistent checkout-local exclu
 
 ## Companion project
 
-The owner confirmed PolyProc2 as the intended directory and repository name, superseding PolyProcM in the draft layout. The authorized sibling contains .git/config pointing to marcelchlupsa/PolyProc2.git and the framework's MATLAB package at `polyproc2/+polyproc`. The package namespace remains polyproc. [Interoperability notes](../INTEROPERABILITY.md) retain the historical PolyProcM URLs pinned at 74f3b71. No hardcoded PolyProc2 filesystem location surfaced in the project text scan. For future integration, use a caller-supplied PolyProc2 root or a session-only POLYPROC2_ROOT and verify the package and revision. No MATLAB path, companion files or remote settings changed.
+The owner confirmed PolyProc2 as the intended directory and repository name, superseding the former repository name in the draft layout. The authorized sibling contains .git/config pointing to marcelchlupsa/PolyProc2.git and the framework's MATLAB package at `polyproc2/+polyproc`. The package namespace remains polyproc. [Interoperability notes](../INTEROPERABILITY.md) retain the revision pinned at 74f3b71 with URLs updated to PolyProc2 in Stage 0B.2. No hardcoded PolyProc2 filesystem location surfaced in the project text scan. For future integration, use a caller-supplied PolyProc2 root or a session-only POLYPROC2_ROOT and verify the package and revision. No MATLAB path, companion files or remote settings changed.
 
 ## Proposed 0B.2 sequence · requires approval
 

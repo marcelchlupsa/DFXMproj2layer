@@ -2,7 +2,7 @@
 
 ## Choose the workspace first
 
-Reading [reports](docs/reports/README.md) needs no installation. For a fresh checkout, run the tasks from its root only after approval. In an existing analysis workspace use its already configured local environments. A nested documentation checkout may not have its own interpreters. Resolve the approved workspace root explicitly before addressing either environment.
+Reading [reports](docs/reports/README.md) needs no installation. Open DFXMproj2layer at its Git root. The promoted checkout intentionally starts without the two virtual environments. Wait for Stage 0B.3 before using setup or launch tasks. Use the [recorded environment inventory](docs/audits/stage-0b1-environments.md) to rebuild at the final path. Leave the recovery installations untouched.
 
 | Purpose | Path relative to the configured workspace |
 |---|---|

@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-17. The 13 exact filenames below identify owner-supplied local full texts. Each DOI was checked against the supplied PDF. Two additional papers were consulted online and have no local copy in this inventory. The DOI links are public routes to the sources. Access to a copy does not imply permission to redistribute it.
 
-Keep local papers in the ignored `docs/literature/` folder. In the original analysis workspace the collection resides in the enclosing workspace's docs directory. A clean clone will have only this index. For additions record the filename, citation, DOI or source, access status and the pages supporting any methodological claim. Do not commit paper text or PDFs.
+Keep local papers in the ignored `docs/literature/` folder. The promoted workspace includes verified private copies of the 13 papers. Keep the local ignore file in this directory when switching to an older commit. A clean clone will have only this index. For additions record the filename, citation, DOI or source, access status and the pages supporting any methodological claim. Do not commit paper text or PDFs.
 
 ## Technical references
 
