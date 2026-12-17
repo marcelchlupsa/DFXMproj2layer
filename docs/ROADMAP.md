@@ -1,6 +1,6 @@
 # Scientific roadmap
 
-2026-12-17 · Stage 0A documentation complete for local review. Stage 0B is the next proposed batch. All following stages require release. See [decisions D24–D28](DECISIONS.md), [handoff](HANDOFF.md), [original A–C chronology](../roadmap.md) and [evidence guide](reports/README.md).
+2026-12-17 · [Stage 0B.1 audit](audits/stage-0b1.md) complete. Stage 0B.2 awaits owner review. All following stages require release. See [decisions D24–D28](DECISIONS.md), [handoff](HANDOFF.md), [original A–C chronology](../roadmap.md) and [evidence guide](reports/README.md).
 
 ## What would count as improvement?
 
@@ -14,9 +14,11 @@ Use the multi-peak layer observations as the principal experimental benchmark an
 
 ### 0A · Documentation and interoperability
 
-Completed the [contract draft](DATA_MODEL.md), [PolyProc2 review](INTEROPERABILITY.md), [bibliography](LITERATURE.md), governance and [preservation audit](audits/README.md). The checkpoints are local. Review the exchange design and 0B scope before moving code.
+Completed the [contract draft](DATA_MODEL.md), [PolyProc2 review](INTEROPERABILITY.md), [bibliography](LITERATURE.md), governance and [preservation audit](audits/README.md). The Stage 0B.1 remote check confirmed the published dev branch and pre-consolidation tag.
 
 ### 0B · Consolidation proposal
+
+2026-12-17 · [Audit and regression rules](../AGENTS.md) updated after comparing PolyProc2. Stage 0B.1 completed the static inventory and documented [dependencies and potential checks](audits/stage-0b1-products.md). Review the [0B.2 migration proposal](audits/stage-0b1.md) before changing roots, building environments or implementing tests. Preserve the owner-confirmed PolyProc2 sibling name. The broader consolidation steps below remain gated.
 
 1. Inventory scripts, CLI arguments, working directories, sibling imports, cache readers, units, data dependencies, reports and plot links. Map each pilot to its inputs and historical outputs. Identify which can be checked without private files.
 2. Propose a shared Python package under `src/dfxmproj2layer/` for acquisition I/O, coordinates, preprocessing, peak catalogs, association and metrics. Keep experiment choices in thin drivers. Preserve old entry points and paths through compatibility wrappers. Separate tests and reviewed, redistributable fixtures from ignored local products.

@@ -15,6 +15,24 @@ Before scientific work read the relevant entries in [LITERATURE](docs/LITERATURE
 - Obtain explicit permission for external access beyond the named scope, installs, destructive changes, modifications to existing scientific products and publication. Preserve user edits, data, caches and historical reports. No clean, reset, force push, overwrite or implicit migrations. Create new versioned outputs.
 - Save display images as project PNGs and link them without embedding. Keep out private identifiers, credentials, local configurations, raw and numerical data, and PDFs without explicit clearance. Review actual staged content and tracked exceptions even with ignore rules.
 
+## Scope and audits
+
+Automatic tool approval only permits execution. The owner's release defines the work. Within scope, inspect files, callers and Git state and run relevant non-destructive checks without repeated permission requests. Check for side effects first. A dependency listed in a script does not grant access to its source or data.
+
+For the initial consolidation inventory and any read-only audit, inspect statically. Disable optional Git index writes. Skip imports, test discovery, startup hooks, downloads, formatting and builds that could create files or modify state. Report findings and deferred documentation edits in chat. Resume writing only in an authorized editing phase.
+
+- Trace actual imports, command lines, VS Code tasks, working directories and cache producers and consumers. Record exact paths, call sites, evidence and confidence. Flag dynamic calls that static analysis cannot resolve.
+- Distinguish suspected duplicates from demonstrated equivalents and unknown usage from confirmed disuse. Version numbers and timestamps alone cannot identify the preferred implementation. Preserve experimental variants and beamline scripts.
+- Separate a confirmed code defect from its possible effects on historical results. A warning or a suspicious name alone cannot establish a numerical error.
+
+## Compatibility and regression
+
+Before editing, identify callers and establish expected behavior. Change one dependency group at a time. Preserve imports, function signatures, CLI defaults, relative paths, return structures, cache schemas and report links unless the owner approves a migration. Avoid unrelated cleanup or new dependencies. Do not patch installed libraries.
+
+Use small synthetic fixtures when authorized. Keep outputs in fresh workspace locations. Never use experimental originals as writable fixtures. Record interpreter and package versions, test inputs, expected values, tolerances, actual differences and skipped checks. A missing private input leaves that test unverified.
+
+Check numerical agreement and scientific meaning separately. For example, identical array shapes can conceal a reversed motor axis. Verify units, axis order, bin means versus sums, angular sampling, masks, peak IDs and intensity accounting as relevant. Propose changes to normalization, interpolation, ranking or thresholds separately from refactoring and document their consequences before adoption.
+
 ## Scientific controls
 
 Preserve raw coordinates, sampling, calibration, masks, source IDs and uncertainty. Keep direct observation, selection, reconstruction and physical interpretation distinguishable. Never silently change signs, units, reference states, thresholds or conventions. Record assumptions and owner decisions before changes. Preserve secondary, ambiguous and unlinked observations. Single-reflection evidence limits orientation, depth and energy claims.
@@ -23,6 +41,10 @@ Version schema changes, document migrations and retain old evidence. Record inpu
 
 ## Git and handoff
 
+Treat this agreement as standing guidance and the handoff as a dated snapshot. Verify branch, HEAD and working tree before and after work. Identify pre-existing edits and distinguish local commits, remote-tracking refs and independently confirmed publication.
+
 Use dev for reviewed increments. Preserve main and the original baseline-pre-consolidation checkpoint. Announce exact tag and branch operations first. Require owner authorization for commits, tags, pushes and merges. Permission to commit does not imply permission to publish. Stage named files only. Reserve baseline-post-consolidation for verified and approved Stage 0B. Do not move tags.
 
 Update [the active plan](docs/ROADMAP.md) and [root log](roadmap.md) at scope changes, milestones and stops. Append dated decisions with rationale and supersession links. Keep the [handoff](docs/HANDOFF.md) concise, covering completed work, files, evidence, checks, limitations and next review. Put substantial verification in [audits](docs/audits/README.md) and link [reports](docs/reports/README.md). End every task with an operation summary including starting and ending Git state, modifications, checks, publication status and open issues. On read-only tasks report deferred updates instead of writing.
+
+For substantive work, including partial or unsuccessful attempts, refresh the handoff when writes are authorized. Replace stale status and link detailed evidence. In the summary give the objective, outcome, exact changed paths, tests and discrepancies, scientific and environment changes, and next action. Disclose failed commands, consequential retries, elevated operations, downloads and unexpected side effects. Separate performed work from proposals.

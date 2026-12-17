@@ -1,5 +1,7 @@
 # TF57 projection and ex situ mosaicity
 
+2026-12-17 · Adapted [audit and compatibility rules](AGENTS.md) from PolyProc2. [0B.1 inventory](docs/audits/stage-0b1.md) complete. Verified public refs and inventoried the outer products and environment risks. Review 0B.2 before any move. No analysis changes.
+
 **2026-12-17 · Stage 0A.** Use [the staged plan](docs/ROADMAP.md) and [handoff](docs/HANDOFF.md) for current work. The dated A–C log below preserves the original depth question, its priorities and experiment decisions. D24 updates the objective. No later experiments are released.
 
 Updated 2026-12-16 · [Decision log](decisions.md) · Workspace rules (local only)

@@ -1,6 +1,8 @@
 # Rolling handoff
 
-**2026-12-17 · Stop for owner review.** Stage 0A documentation is complete locally on dev. The original main and baseline-pre-consolidation point to 4f1dd08. Publication is on hold. No post-consolidation tag exists. Inspect the current refs and working tree before any operation.
+**2026-12-17 · Stage 0B.1 complete for owner review.** A live ref check confirmed dev at afac2d6 and main and baseline-pre-consolidation at 4f1dd08 locally and on origin. No post-consolidation tag exists. [Workspace audit](audits/stage-0b1.md) · [Products and checksums](audits/stage-0b1-products.md) · [Environment inventory](audits/stage-0b1-environments.md).
+
+The [working agreement](../AGENTS.md) adapts PolyProc2 audit, regression and reporting practices. Preserve the four pre-existing documentation edits and new audit files. Static checks identified a single nested Git root, 321 outer-only project files and two path-dependent environments. Older refs allow PDFs. No experimental tests or migration. The owner confirmed PolyProc2 as the sibling name.
 
 ## Read first
 
@@ -17,4 +19,4 @@ S05 found layer support for 86.3% of eligible secondaries under a height-based r
 
 ## Next review
 
-Approve or revise the 0B inventory and regression plan before consolidation. Open choices include which historical drivers must remain callable, what small fixtures may be shared and which checks require private data. Defer implementation of interchange, optical corrections, registration, population tracking and GND to separately released work. The scientific unknowns include axis signs, line thickness, objective acceptance, sampling gaps and which projection derivatives are identifiable.
+Review the proposed 0B.2 promotion of the intact checkout, rollback location, access boundaries, publication safeguards and rebuild plan. No move, installation, commit or scientific rerun is released. Open choices include fixture rights and regression tolerances. Scientific unknowns include axis signs, line thickness, objective acceptance, sampling gaps and identifiable projection derivatives.
