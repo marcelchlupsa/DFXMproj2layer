@@ -1,5 +1,7 @@
 # TF57 projection and ex situ mosaicity
 
+**2026-12-17 · Stage 0A.** Use [the staged plan](docs/ROADMAP.md) and [handoff](docs/HANDOFF.md) for current work. The dated A–C log below preserves the original depth question, its priorities and experiment decisions. D24 updates the objective. No later experiments are released.
+
 Updated 2026-12-16 · [Decision log](decisions.md) · Workspace rules (local only)
 
 **Question.** How many angular populations in the ex situ layers can we recover from a single TF57 projection, and when can we associate them with particular depths?

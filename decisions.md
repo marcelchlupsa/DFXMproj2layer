@@ -1,5 +1,7 @@
 # TF57 decision log
 
+**2026-12-17** · [D24 onward and the index of distributed decisions](docs/DECISIONS.md) continue this historical record. See D15 and D25 for the later DARLING choice.
+
 Updated 2026-12-16 · [Roadmap](roadmap.md)
 
 **Accepted** records an agreed direction. **Proposed** awaits review. **Open** identifies a choice that needs evidence. Code observations describe the installed versions. They do not authorize experiments.

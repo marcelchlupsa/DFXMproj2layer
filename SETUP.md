@@ -1,5 +1,23 @@
 # Darfix and DARLING on Windows x64
 
+## Choose the workspace first
+
+Reading [reports](docs/reports/README.md) needs no installation. For a fresh checkout, run the tasks from its root only after approval. In an existing analysis workspace use its already configured local environments. A nested documentation checkout may not have its own interpreters. Resolve the approved workspace root explicitly before addressing either environment.
+
+| Purpose | Path relative to the configured workspace |
+|---|---|
+| Analysis and layer catalogs | `.\.venv-darling\Scripts\python.exe` |
+| Darfix and Orange | `.\.venv-darfix\Scripts\python.exe` |
+| Setup and dependency resolution | `.\dfxm.ps1` and `.\.dfxm\uv.exe` |
+
+Use explicit paths and isolated Python mode where compatible. Record actual versions. The reference installation used Python 3.11.15. Top-level pins alone do not lock transitive dependencies. Never install a user-wide interpreter in response to an editor prompt. Review workspace access restrictions before invoking GUI tools.
+
+The historical scripts are experiment-specific. Some run on import or require an existing acquisition tree and private products. Inspect their entry points, paths and output guards before use. Excluded data do not ship with a clone. No scientific entry point is part of Stage 0A verification.
+
+Place optional personal copies of papers in `docs/literature/` (create it locally when missing). The directory is ignored. Keep [the bibliography](docs/LITERATURE.md) in its parent. No installation of MATLAB or MTEX is needed for the Python-only pilot. See [exchange requirements](docs/INTEROPERABILITY.md) before planning a cross-language test.
+
+## Existing tasks
+
 Open this directory in VS Code. Press **Ctrl+Shift+P**, select **Tasks: Run Task**, then choose **DFXM - Set up both environments**. The task needs access to PyPI, files.pythonhosted.org and GitHub release downloads. It uses Windows PowerShell and does not require a VS Code Python extension.
 
 Setup verifies the [uv 0.11.14 Windows x64 wheel](https://pypi.org/project/uv/0.11.14/#files) against its SHA-256 checksum, extracts uv and installs a local Python 3.11 under `.dfxm`. It skips Python registration and PATH changes. Each environment gets a separate set of packages. Only the two top-level releases are pinned.
