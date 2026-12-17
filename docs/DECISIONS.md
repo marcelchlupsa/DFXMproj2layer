@@ -46,3 +46,13 @@ Promote the existing checkout intact as DFXMproj2layer alongside PolyProc2. Keep
 [Verification](audits/stage-0b2.md) completes the move in D29. The owner confirmed the helper result and authorized committing and publishing the Stage 0B.2 documentation on main. Stage 0B.3 still needs an explicit go.
 
 Keep the supplementary conversation notes local because they include private paths. Carry the research rationale and outstanding questions into the [handoff](HANDOFF.md) and [roadmap](ROADMAP.md). Use the historical reports for definitions and counts. D24–D27 still govern the science. The discussion introduces no new calibration, source reorganization or experimental result.
+
+### D31 · Historical promotion tag and environment restoration · 2026-12-17
+
+The owner released Stage 0B.3 after D30 and requested a historical marker for the promoted checkout. The local annotated tag `initial-promotion` at 340b68a records the state before rebuilding. D29 still reserves baseline-post-consolidation for review after Stage 0B.4.
+
+Rebuild with the recorded versions and keep the new wheel hashes separate from historical evidence. Preserve existing launcher defaults. The owner requested a wrap-up after the documented checkpoint. The [restoration and limited replay](audits/stage-0b3.md) are complete for review. Stage 0B.4 remains unreleased.
+
+### D32 · Regression verification · 2026-12-17
+
+The owner released Stage 0B.4 after the D31 checkpoint. The [regression audit](audits/stage-0b4.md) records the historical checks and producer replays, including the small rounding difference in registration cosine values. The available evidence supports reproducibility from the tested preserved inputs. Keep the original products and methods. Owner review precedes the milestone tag under D29. Recovery access, unique-file review and deletion remain separate decisions.

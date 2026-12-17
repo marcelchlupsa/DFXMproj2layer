@@ -1,6 +1,6 @@
 # Scientific roadmap
 
-2026-12-17 · [Stage 0B.2](audits/stage-0b2.md) verified at the promoted Git root. Stage 0B.3 awaits explicit release. See [D30](DECISIONS.md), [handoff](HANDOFF.md), [original A–C chronology](../roadmap.md) and [evidence guide](reports/README.md).
+2026-12-17 · [Stage 0B.4](audits/stage-0b4.md) verification passed on preserved inputs. Owner review is pending. See [D32](DECISIONS.md), [handoff](HANDOFF.md), [original A–C chronology](../roadmap.md) and [evidence guide](reports/README.md).
 
 ## What would count as improvement?
 
@@ -22,8 +22,8 @@ Completed the [contract draft](DATA_MODEL.md), [PolyProc2 review](INTEROPERABILI
 |---|---|
 | 0B.1 | [Inventory](audits/stage-0b1.md) committed and integrated at 3c2b868. |
 | 0B.2 | Promotion verified. All 320 private copies were readable, exclusions passed and the 277-file digest matched. See the [migration audit](audits/stage-0b2.md). |
-| 0B.3 | Await release at the final root. Recreate both [environments](audits/stage-0b1-environments.md), configure tasks, paths and interpreters, and check historical execution in isolated output locations. |
-| 0B.4 | Await separate release for [regressions](audits/stage-0b1-products.md) and reproducibility review. After acceptance, review the milestone tag and separately audit unique recovery files before requesting deletion approval. |
+| 0B.3 | Both environments restored. Dependency and import checks, the 48-layer input check and four TF57 file comparisons passed. Review [evidence and limits](audits/stage-0b3.md). |
+| 0B.4 | All eight historical checks passed. TF57 and S05 replays matched within the [documented limits](audits/stage-0b4.md). After acceptance, review the milestone tag and separately audit unique recovery files before requesting deletion approval. |
 
 ### Later code organization proposals
 

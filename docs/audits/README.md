@@ -2,7 +2,7 @@
 
 ## Stage 0B · Workspace consolidation
 
-[0B.2 verified workspace promotion](stage-0b2.md) · [0B.1 inventory](stage-0b1.md) · [Numerical products](stage-0b1-products.md) · [Installed versions](stage-0b1-environments.md). Earlier entries describe the state at the date of each audit.
+[0B.4 regression and reproducibility review](stage-0b4.md) · [0B.3 environment restoration and replay](stage-0b3.md) · [0B.2 verified workspace promotion](stage-0b2.md) · [0B.1 inventory](stage-0b1.md) · [Numerical products](stage-0b1-products.md) · [Installed versions](stage-0b1-environments.md). Earlier entries describe the state at the date of each audit.
 
 ## Stage 0A · 2026-12-17
 

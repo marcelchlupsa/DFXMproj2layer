@@ -4,6 +4,17 @@
 
 Read [handoff](docs/HANDOFF.md), [roadmap](docs/ROADMAP.md), [decisions](docs/DECISIONS.md) and the relevant [contract](docs/DATA_MODEL.md). Inspect the actual Git branch, HEAD, remotes, tags, status, ignored outputs and untracked work. Respect stricter workspace rules. A roadmap item is a proposal until the owner releases it. Stop at each agreed review point.
 
+## Model selection
+
+When designing a task, suggest a model and reasoning level suited to its work. These are recommendations, not automatic delegation or a release of the task. The owner may choose another model.
+
+- Astra with High or Extra High reasoning for scientific investigation, mathematical formulation, assumptions and implementation specifications.
+- Sol with Medium or High reasoning for implementing a specification, executing tests and resolving routine bugs.
+- Astra with High reasoning for scientific correctness review when warranted.
+- Terra or Luna with Low or Medium reasoning for documentation, housekeeping and Git checkpoints.
+
+For example, recommend Sol with High reasoning for Stage 0B.4 regression execution, with Astra at High for a scientific review when warranted.
+
 ## Technical references are mandatory
 
 Before scientific work read the relevant entries in [LITERATURE](docs/LITERATURE.md) and consult available authorized full texts. Check method sections and software versions before making claims about peak selection, optics or corrections. Use current Darfix documentation and the installed source for behavior. Record inaccessible evidence and unresolved questions. Local papers belong in ignored `docs/literature/` and must stay private.
@@ -35,6 +46,16 @@ Before editing, identify callers and establish expected behavior. Change one dep
 Use small synthetic fixtures when authorized. Keep outputs in fresh workspace locations. Never use experimental originals as writable fixtures. Record interpreter and package versions, test inputs, expected values, tolerances, actual differences and skipped checks. A missing private input leaves that test unverified.
 
 Check numerical agreement and scientific meaning separately. For example, identical array shapes can conceal a reversed motor axis. Verify units, axis order, bin means versus sums, angular sampling, masks, peak IDs and intensity accounting as relevant. Propose changes to normalization, interpolation, ranking or thresholds separately from refactoring and document their consequences before adoption.
+
+## Long-running numerical computations
+
+- Perform bulk numerical computations using local Python, MATLAB and appropriate numerical libraries.
+- Avoid transferring large numerical arrays into the model context unless scientifically necessary.
+- Save detailed execution logs locally and return concise diagnostic summaries.
+- Avoid excessive polling of long-running processes. Use appropriately long wait intervals where supported.
+- While waiting for computations, undertake only necessary, independent tasks within the approved scope.
+- Do not initiate additional analyses merely to occupy waiting time.
+- Avoid repeating expensive computations when existing numerical products are valid and reproducible.
 
 ## Scientific controls
 

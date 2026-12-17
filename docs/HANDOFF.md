@@ -1,12 +1,14 @@
 # Rolling handoff
 
-**2026-12-17 · Stage 0B.2 verified. Wait for the owner’s go before 0B.3.** The owner confirmed `PROMOTION VERIFIED`. Codex now runs in the promoted DFXMproj2layer Git root. The [migration audit](audits/stage-0b2.md) records the checks on 320 private copies and the matching 277-file digest. Numerical reproduction remains open.
+**2026-12-17 · Stage 0B.4 verified.** See the [regression audit](audits/stage-0b4.md), [roadmap](ROADMAP.md), [decision register](DECISIONS.md), [working agreement](../AGENTS.md) and [data contract](DATA_MODEL.md).
 
 ## Where to resume
 
-Read the [working agreement](../AGENTS.md), [decisions D24–D30](DECISIONS.md), [roadmap](ROADMAP.md) and [data contract](DATA_MODEL.md). Work on main only. Keep baseline-pre-consolidation at 4f1dd08. Leave the former darfix workspace inactive. Recovery access needs explicit permission. Stage 0B.4 verification and review precede any milestone tag. Recovery deletion also requires a unique-file audit and separate approval.
+The Stage 0B.4 checkpoint is tagged stage-0b4. The local annotated tag `initial-promotion` marks the pre-rebuild commit. Keep baseline-pre-consolidation at 4f1dd08.
 
-Both environments are intentionally absent. Once released, use the [version inventory](audits/stage-0b1-environments.md) and [setup notes](../SETUP.md) to restore project-local CPython 3.11.15 with separate Darfix 7.1.1 and DARLING 2.0.0 environments. Check artifacts, hashes, paths, editor tasks and caches. Isolate historical runs from [preserved products](audits/stage-0b1-products.md). Keep upgrades and algorithm changes separate.
+Both [local environments](../SETUP.md) use CPython 3.11.15. In [0B.4](audits/stage-0b4.md), all eight checks passed. The TF57 replay began with binned scans and reproduced the sparse scans, moments and sweep outputs. The independent registration refit and the S05 support and path replays also passed. Only cosine rounding in the registration metrics differed, by at most 5.56e−16. All 302 preserved numerical inputs still match their observed hashes. Preserve the ignored .dfxm/stage-0b4/run-v1 evidence and the earlier 0B.3 replay.
+
+Use the audit to assess the scope and limits of the checkpoint. Recovery access requires explicit permission. Deletion requires a unique-file audit and separate approval. Later scientific stages await release.
 
 **Pending figure.** The owner requested a TF57 redo **8.1** μ–φ mosaicity PNG with the standard Darfix colour scheme and two-dimensional key. The [scan reader](../tf57_match/projection.py) maps the 4×4-binned scan08 signal to measured phi and mu_center. Verify motor order, signs, mask, centroid convention and colour limits against the metadata, [manual](LITERATURE.md) and restored Darfix source before rendering. Keep the detector orientation. Use scan 8.1 alone for this map, separate from the eleven-setting sweep. No new map has been produced.
 

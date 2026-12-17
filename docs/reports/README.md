@@ -1,5 +1,7 @@
 # Evidence guide
 
+Stage 0B.4 verified reproducibility for selected TF57 and S05 products. The [audit](../audits/stage-0b4.md) records the preserved inputs, checks and limits.
+
 Reports stay at their original paths. This index distinguishes observations, model choices and interpretation. The public checkout omits numerical caches and local scan tables.
 
 | Evidence | Result and limit |

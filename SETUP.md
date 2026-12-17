@@ -2,7 +2,7 @@
 
 ## Choose the workspace first
 
-Reading [reports](docs/reports/README.md) needs no installation. Open DFXMproj2layer at its Git root. The promoted checkout intentionally starts without the two virtual environments. Wait for Stage 0B.3 before using setup or launch tasks. Use the [recorded environment inventory](docs/audits/stage-0b1-environments.md) to rebuild at the final path. Leave the recovery installations untouched.
+Reading [reports](docs/reports/README.md) needs no installation. Open DFXMproj2layer at its Git root. The [Stage 0B.3 checkout](docs/audits/stage-0b3.md) has two restored environments. In that checkout run the Check task to verify them. A fresh clone omits the runtime, environments, private products and editor settings. Leave the recovery installations untouched.
 
 | Purpose | Path relative to the configured workspace |
 |---|---|
@@ -15,6 +15,12 @@ Use explicit paths and isolated Python mode where compatible. Record actual vers
 The historical scripts are experiment-specific. Some run on import or require an existing acquisition tree and private products. Inspect their entry points, paths and output guards before use. Excluded data do not ship with a clone. No scientific entry point is part of Stage 0A verification.
 
 Place optional personal copies of papers in `docs/literature/` (create it locally when missing). The directory is ignored. Keep [the bibliography](docs/LITERATURE.md) in its parent. No installation of MATLAB or MTEX is needed for the Python-only pilot. See [exchange requirements](docs/INTEROPERABILITY.md) before planning a cross-language test.
+
+## Restored Windows environment
+
+The restored checkout uses the managed CPython 3.11.15 build 20260510 and uv 0.11.14. The local VS Code default points to DARLING. The Orange task selects Darfix independently. Use the explicit executable paths above if the editor retains an earlier selection.
+
+For future authorized reproduction use the [Darfix wheel list](requirements-darfix-win-amd64-py311.txt) and [DARLING wheel list](requirements-darling-win-amd64-py311.txt) with their respective fresh environments. These files pin Windows x86-64 wheels for CPython 3.11. Use the project-local uv executable with `pip install --python <environment-executable> --require-hashes --only-binary :all: -r <wheel-list>` and the local path settings in [dfxm.ps1](dfxm.ps1). See the [audit](docs/audits/stage-0b3.md) for the runtime and verification sequence. The existing Setup task still resolves from the two top-level pins. It can select other transitive versions on a fresh installation.
 
 ## Existing tasks
 
