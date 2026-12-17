@@ -3,7 +3,8 @@
 !*.py
 !*.md
 !*.png
-!*.pdf
+# Only explicitly cleared report PDFs belong in Git.
+!gradient_report/CuAlMn_strain_gradient.pdf
 !requirements-*.txt
 !dfxm.ps1
 !.vscode/tasks.json
@@ -12,4 +13,21 @@ data/
 .dfxm/
 .venv*/
 __pycache__/
+/docs/literature/
+/docs/Literature/
+/.vscode/*
+!/.vscode/tasks.json
+.env*
+*.local.*
+credentials*/
+secrets*/
+*.pem
+*.key
+*.private.*
+/.idea/
+/.cache/
+/results/
+/raw/
+/private/
+!/.gitignore
 
