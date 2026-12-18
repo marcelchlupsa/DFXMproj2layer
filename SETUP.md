@@ -12,7 +12,7 @@ Reading [reports](docs/reports/README.md) needs no installation. Open DFXMproj2l
 
 Use explicit paths and isolated Python mode where compatible. Record actual versions. The reference installation used Python 3.11.15. Top-level pins alone do not lock transitive dependencies. Never install a user-wide interpreter in response to an editor prompt. Review workspace access restrictions before invoking GUI tools.
 
-The historical scripts are experiment-specific. Some run on import or require an existing acquisition tree and private products. Inspect their entry points, paths and output guards before use. Excluded data do not ship with a clone. No scientific entry point is part of Stage 0A verification.
+The [repository layout](docs/REPOSITORY_LAYOUT.md) identifies the active entry points and the tagged historical scripts. Some historical scripts run on import or require private products. Inspect their entry points, paths and output guards before use. Excluded data do not ship with a clone.
 
 Place optional personal copies of papers in `docs/literature/` (create it locally when missing). The directory is ignored. Keep [the bibliography](docs/LITERATURE.md) in its parent. No installation of MATLAB or MTEX is needed for the Python-only pilot. See [exchange requirements](docs/INTEROPERABILITY.md) before planning a cross-language test.
 

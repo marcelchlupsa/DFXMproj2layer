@@ -19,6 +19,8 @@ For example, recommend Sol with High reasoning for Stage 0B.4 regression executi
 
 Before scientific work read the relevant entries in [LITERATURE](docs/LITERATURE.md) and consult available authorized full texts. Check method sections and software versions before making claims about peak selection, optics or corrections. Use current Darfix documentation and the installed source for behavior. Record inaccessible evidence and unresolved questions. Local papers belong in ignored `docs/literature/` and must stay private.
 
+When citing a paper, link directly to its PDF in `docs/literature/` if available. Give PDF page numbers in the accompanying text and omit page fragments from the link. If the PDF is missing, cite the paper using a verified DOI link and ask the owner to add the PDF to `docs/literature/`. If no DOI can be verified, say so and identify the paper by title and authors.
+
 ## Access and execution
 
 - After promotion, use only the DFXMproj2layer Git root as the writable workspace. The former darfix workspace is temporary recovery storage. Never develop or publish from it. Access recovery files only within the owner's current authorization. Require Stage 0B.4 verification, a unique-file audit and separate deletion approval before removing the recovery copy.

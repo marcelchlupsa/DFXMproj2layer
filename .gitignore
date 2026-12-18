@@ -3,21 +3,20 @@
 !*.py
 !*.md
 !*.png
-# Only explicitly cleared report PDFs belong in Git.
-!gradient_report/CuAlMn_strain_gradient.pdf
 !requirements-*.txt
 !dfxm.ps1
 !.vscode/tasks.json
-!s05_hidden/audit
 data/
+!/data/
+/data/*
+!/data/README.md
 .dfxm/
 .venv*/
 __pycache__/
-# Owner-supplied papers and private renders stay local.
+# Owner-supplied papers stay local.
 /docs/[Ll]iterature/
 # Local conversation notes may contain private data locations.
 /docs/PREV_CODEX_CONV_CONTEXT_HANDOFF.md
-/gradient_report/page_[123].png
 # Local research products, including any scripts or images in private trees.
 *.h5
 *.hdf5
@@ -66,7 +65,8 @@ secrets*/
 *.private.*
 /.idea/
 /.cache/
-/results/
+/results/*
+!/results/README.md
 /raw/
 /private/
 !/.gitignore

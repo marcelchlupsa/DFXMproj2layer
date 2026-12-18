@@ -1,12 +1,12 @@
 # Scientific roadmap
 
-2026-12-17 · [Stage 0B.4](audits/stage-0b4.md) verification passed on preserved inputs. Owner review is pending. See [D32](DECISIONS.md), [handoff](HANDOFF.md), [original A–C chronology](../roadmap.md) and [evidence guide](reports/README.md).
+This is the active plan. The [root progress log](../roadmap.md) records completed work. The [original A–C chronology](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/roadmap.md) is preserved at the published checkpoint. See the [handoff](HANDOFF.md) for the current review boundary.
 
 ## What would count as improvement?
 
 For ex situ CuAlMn β 110, compare the error **and coverage** of whole-distribution COM, the dominant peak and tracked multiple populations. Can the last recover weak populations and their internal gradients without introducing false continuities? Evaluate on common support and separately on added support. Report exclusions and uncertainty by signal strength, overlap and height. A small error after dropping difficult sites can hide poor representativeness. Reserve independent test regions before tuning. State when tests share source data.
 
-The reference is TF57 redo 8.1 and 48 complete 2× layers. Inclination improved held-out angular correspondence. Layers 16–47 have stronger registration evidence than 0–15. Retain the latter as a diagnostic stratum. Test objective acceptance and additional ccmth settings later. [S05](../s05_hidden/README.md) found 1,168 matches among 1,354 eligible secondary observations (86.3%). [D23](../s05_connect/README.md) suggests possible spatial continuity within some blends. Neither test establishes unique depth, crystallite identity or a recovered volume fraction.
+The reference is TF57 redo 8.1 and 48 complete 2× layers. Inclination improved held-out angular correspondence. Layers 16–47 have stronger registration evidence than 0–15. Retain the latter as a diagnostic stratum. Test objective acceptance and additional ccmth settings later. [S05](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/s05_hidden/README.md) found 1,168 matches among 1,354 eligible secondary observations (86.3%). [D23](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/s05_connect/README.md) suggests possible spatial continuity within some blends. Neither test establishes unique depth, crystallite identity or a recovered volume fraction.
 
 Use the multi-peak layer observations as the principal experimental benchmark and conventional PolyProc2 segmentation as a comparator. Separate a provisional 0.5 µm illuminated FWHM from the roughly 5 µm sheet interval and any assumed voxel thickness. A subgrain can lie between sheets. Track missing observations separately from contradictions.
 
@@ -23,32 +23,45 @@ Completed the [contract draft](DATA_MODEL.md), [PolyProc2 review](INTEROPERABILI
 | 0B.1 | [Inventory](audits/stage-0b1.md) committed and integrated at 3c2b868. |
 | 0B.2 | Promotion verified. All 320 private copies were readable, exclusions passed and the 277-file digest matched. See the [migration audit](audits/stage-0b2.md). |
 | 0B.3 | Both environments restored. Dependency and import checks, the 48-layer input check and four TF57 file comparisons passed. Review [evidence and limits](audits/stage-0b3.md). |
-| 0B.4 | All eight historical checks passed. TF57 and S05 replays matched within the [documented limits](audits/stage-0b4.md). After acceptance, review the milestone tag and separately audit unique recovery files before requesting deletion approval. |
+| 0B.4 | All eight historical checks passed and the checkpoint is published under stage-0b4. The [layout follow-up](audits/stage-0b4-layout.md) and [active benchmarks](reports/active-benchmarks.md) are ready for review. The original darfix workspace is retained as a read-only historical record beyond 0B.4. |
 
-### Later code organization proposals
+### 0B.4 layout follow-up
 
-The previous ideas below remain proposals. The workspace move does not authorize source refactoring.
+The owner released a smaller active layout after the regression checkpoint. Reusable code belongs in src/, active entry points in experiments/, small checks in tests/ and usage recipes in examples/. Store private inputs in data/ and local outputs in results/. The [layout guide](REPOSITORY_LAYOUT.md) identifies the historical sources and artifacts. Use existing regression products as references and check the behavior affected by each migration.
 
-1. Inventory scripts, CLI arguments, working directories, sibling imports, cache readers, units, data dependencies, reports and plot links. Map each pilot to its inputs and historical outputs. Identify which can be checked without private files.
-2. Propose a shared Python package under `src/dfxmproj2layer/` for acquisition I/O, coordinates, preprocessing, peak catalogs, association and metrics. Keep experiment choices in thin drivers. Preserve old entry points and paths through compatibility wrappers. Separate tests and reviewed, redistributable fixtures from ignored local products.
-3. Before moving an implementation, establish regression expectations from preserved evidence. Migrate one dependency group at a time. Check coordinate and mask round trips, input digests, angular grids, IDs and ragged counts, intensity accounting, historic metrics within declared tolerances and report links. Record unavailable checks explicitly. New experimental runs need separate release.
-4. Require a reviewed manifest, unchanged originals and evidence of reproducibility before requesting the post-consolidation tag. No adapter implementation or 10× experiment is implied by this proposal.
+The active experiments cover TF57 scan inspection, S05 support, strain fitting and the aperture comparison, and Darfix-coloured mosaicity. Six focused tests passed. Move further code as an active task needs it. Sol with High reasoning is recommended for implementation and targeted tests.
 
 ### 1 · Optics and strain gradient
 
+**Owner review, 2026-12-18.** The strain-gradient investigation is closed for this scope. The following calibration questions and remaining optics tasks are deferred.
+
+The [conditional 87-element comparison](reports/active-benchmarks.md#conditional-crl-comparison) changes the predicted detector slope by only 0.8%. The actual lens prescription, motor reference, measured magnification and 69-element literature benchmark remain open. The TF57 residual remains unexplained.
+
+The [angular overlap illustration](reports/active-benchmarks.md#tf57-angular-overlap) demonstrates the expected moving band with a fixed angular distribution translated by ccmth. The [animation](reports/active-benchmarks.md#animated-convolution-and-height-gradient) distinguishes integrated intensity from its height derivative. Quantitative use requires independent acceptance calibration and testing for height-dependent changes in the diffraction profile.
+
+The [TF57 summary](reports/active-benchmarks.md#tf57-gradient-summary) compares both slope subtractions using the diffracted path. Its three perspective views illustrate how the dominant signal shifts with ccmth. The actual angular acceptance remains uncalibrated. The predicted subtraction leaves +0.697 µε/px. Check motor origins, including the 4.01 mm obz discrepancy, before interpreting this residual.
+
 Trace ccmth, obpitch and chi corrections through current Darfix documentation and the actual installed implementation. Record versions, objectives, lens selector, condenser, detector, slit and beam metadata. Seek acquisition-specific sheet thickness, retaining 500 nm FWHM as provisional if unresolved.
 
-Extend the [diagnostic report](../gradient_report/CuAlMn_strain_gradient.pdf). Compare the simple chief-ray estimate of about 4.4 µε/pixel with 3.48 in projection and 0.158 in the midlayer. The observed slopes differ by about 22×. Verify pixel scale, axis sign, fit support and strain reference first. Test the magnitude and sign predicted without fitting the sample trend away. Preserve original gradients. Separately investigate why the [fitted registration](../tf57_match/full/FINDINGS.md) has an 8.6% larger row slope magnitude than nominal. A fitted shift can absorb several effects. Do not transfer a projection correction automatically to layers. Defer box-beam flatness.
+The [active benchmark](reports/active-benchmarks.md#centered-aperture-comparison) refit the historical slopes and evaluated the centered-aperture magnitude. For the next investigation, use Astra with High reasoning to check pupil distance, detector-to-optical sign and the scope of the actual Darfix correction before proposing a correction. Preserve original gradients. Separately investigate why the [fitted registration](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/FINDINGS.md) has an 8.6% larger row slope magnitude than nominal. Calibrate the projection and section geometries on their own terms.
 
 ### 2A · Recover the existing PCT registration
 
-With renewed location-specific read permission, inspect the owner's November processed data, MATLAB GUI, rigid optimizer, saved MAT transforms and ex_situ_batch dependencies. Reproduce the rotation seeded by apparent precipitate landmarks in DFXM zsum and PCT intensity volumes. Check transform direction, physical units, origin, crop and residuals on independent landmarks where available. Establish baseline accuracy before changing the method.
+Completed the [MATLAB replay](reports/pct-registration.md) on 2026-12-18. Recovered all 15 pairs and the transform. Verified the PCT crop and found the unchanged PCT pitch. The proposed scan provenance remains open.
 
 ### 2B · Refine geometry
 
-Compare automated rigid refinement using specimen envelopes and reliable interior features on reserved landmarks. Preserve physical pitch. Recover material support and incident-direction chords from independent geometry. Start with transmission exp(−µL) for the total incident chord L. The nominal 120–140 µm diameter targeted roughly 4% transmission at 19 keV. Verify attenuation before inference. A common attenuation factor cannot separate the contributions of populations at different depths. Later consider separate paths to and from the scattering point. Missing β signal alone is insufficient to label α.
+The [fixed-pitch and image fits](reports/pct-registration.md) cover the required depth. Both remain candidates pending independent landmarks.
+
+### 2C · Cross-modal registration checks
+
+Use Astra High for the scientific review and Sol High for implementation. Test contrast thresholds on the existing DFXM crop, report noisy sections separately and compare repeated precipitate features across adjacent layers. Prioritize the high-index lamellar structure. Keep validation layers separate from tuning. Check sensitivity to the apparent diameter difference. Stop before adopting a production transform or assigning phases.
+
+Deferred work includes recovering material support and incident-direction chords from independent geometry. Start with transmission exp(−µL) for the total incident chord L. The nominal 120–140 µm diameter targeted roughly 4% transmission at 19 keV. Verify attenuation before inference. A common attenuation factor cannot separate the contributions of populations at different depths. Later consider separate paths to and from the scattering point. Missing β signal alone is insufficient to label α.
 
 ### 3 · Limited synthetic tests
+
+The owner requested an isolated [strain-free cube demonstration](reports/active-benchmarks.md#strain-free-cube). It checks the shift and inversion for a uniform square projection with a single perfect reflection. The remaining synthetic studies await release.
 
 Use a few known inclined interfaces, overlaps, unequal scatterers and controlled angular gradients. Compare simple geometric projections of measured angular profiles with known population and boundary locations. Include two populations with fixed angular centers and varying intensity ratios. Measure the apparent COM gradient and dominant-peak jump against the known zero gradient within each population. Vary sheet sampling, thresholds and rank crossover. Record misses, false joins and localization error. Defer complex many-grain generation, mixture development, phase fields and darkmod.
 

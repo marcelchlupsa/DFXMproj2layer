@@ -1,12 +1,12 @@
 # TF57 dictionary
 
-[Example angular maps](tf57_match/full/example_angular.png) · [Held-out comparison](tf57_match/full/heldout.png) · [Where the signal moves in the ccmth sweep](tf57/row_sweep.png)
+[Example angular maps](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/example_angular.png) · [Held-out comparison](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/heldout.png) · [Where the signal moves in the ccmth sweep](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57/row_sweep.png)
 
 ## Reading the two figures
 
-**[Example angular maps](tf57_match/full/example_angular.png) ask what one detector bin sees.** At column 89, row 85, the first panel is the measured intensity as φ and μ change. The second adds up the intensity predicted from the layers. The bar chart shows how much each layer supplied to that prediction. Six layers contribute. The bottom panels show the three largest contributions on the same color scale. A layer can contribute to several bright spots, and several layers can contribute to one spot.
+**[Example angular maps](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/example_angular.png) ask what one detector bin sees.** At column 89, row 85, the first panel is the measured intensity as φ and μ change. The second adds up the intensity predicted from the layers. The bar chart shows how much each layer supplied to that prediction. Six layers contribute. The bottom panels show the three largest contributions on the same color scale. A layer can contribute to several bright spots, and several layers can contribute to one spot.
 
-**[Held-out comparison](tf57_match/full/heldout.png) asks how well the prediction works across the detector.** Each point in the first three panels represents a detector location. Each brightness value sums the 352 reserved φ–μ settings. From left to right, the panels show the measurement, the prediction with uniform illumination, the prediction after adjusting row brightness, and the similarity of each bin’s angular pattern. Gray in the last panel means no measured test signal.
+**[Held-out comparison](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/heldout.png) asks how well the prediction works across the detector.** Each point in the first three panels represents a detector location. Each brightness value sums the 352 reserved φ–μ settings. From left to right, the panels show the measurement, the prediction with uniform illumination, the prediction after adjusting row brightness, and the similarity of each bin’s angular pattern. Gray in the last panel means no measured test signal.
 
 The example uses all 1,443 shared angles and was chosen near a bright area in the training data. The held-out figure uses a subset to test the model. Their scores answer different questions.
 
@@ -33,7 +33,7 @@ The example uses all 1,443 shared angles and was chosen near a bright area in th
 | **Fixed column** | After one overall alignment, use the same layer coordinates at every height. |
 | **Inclined path** | Change the sampled layer coordinates with height using the nominal scattering geometry. |
 | **Registration** | Estimate how to align the acquisitions using their matching diffraction patterns. The fit allows a common shift and a shift that changes linearly with samz. |
-| **Registered path** | Follow one TF57 bin back through the aligned layers. For each step of about 5 µm in samz, the sampled position moves about 0.18 bin left and 2.80 bins down in the layer images. See the [example ray](tf57_match/full/ray.png). |
+| **Registered path** | Follow one TF57 bin back through the aligned layers. For each step of about 5 µm in samz, the sampled position moves about 0.18 bin left and 2.80 bins down in the layer images. See the [example ray](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/ray.png). |
 | **Contribution** | The amount one layer adds to the predicted intensity after interpolation, exposure correction, stage-spacing weighting and scaling. A 39% contribution to a bin does not imply a 39% probability that a peak came from that layer. |
 | **Coverage** | Whether the calculated path stays inside each measured layer image. A point can be inside the image and outside the diffracting material. |
 | **Registration error** | Distance from the fitted shift to the shift with the strongest measured correlation. Similar-looking features can produce a large error. Layers 16–47 agree closely on held-out angles. Layers 0–15 remain uncertain. |
@@ -67,5 +67,5 @@ The example uses all 1,443 shared angles and was chosen near a bright area in th
 | **Vignetting** | Off-axis rays lose transmission as part of their distribution misses the usable opening. A change in the strongest ccmth setting can also dim a single scan even if the light transmitted across the sweep stays high. |
 | **Flux normalization** | Scaling measured counts by incident beam intensity. No monitor correction was applied. Row gain is a separate adjustment to the model. |
 
-[What the sweep says about the narrower section](tf57_match/height_and_ccmth.md) · [Full comparison](tf57_match/full/FINDINGS.md) · [Reconstruction methods](tf57_match/METHODS.md)
+[What the sweep says about the narrower section](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/height_and_ccmth.md) · [Full comparison](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/full/FINDINGS.md) · [Reconstruction methods](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57_match/METHODS.md)
 

@@ -2,7 +2,7 @@
 
 **2026-12-17** · [D24 onward and the index of distributed decisions](docs/DECISIONS.md) continue this historical record. See D15 and D25 for the later DARLING choice.
 
-Updated 2026-12-16 · [Roadmap](roadmap.md)
+Updated 2026-12-16 · [Roadmap](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/roadmap.md)
 
 **Accepted** records an agreed direction. **Proposed** awaits review. **Open** identifies a choice that needs evidence. Code observations describe the installed versions. They do not authorize experiments.
 
@@ -24,7 +24,7 @@ First establish how each projection pixel samples the layer volume. Evaluate a w
 
 **Accepted · 2026-12-16 · B1 and B3 — Retain all experimentally supported peaks.**
 
-Keep a variable number of detections per pixel alongside the input and whole-distribution moments. Store sampled height, fitted amplitude, summed intensity and model integral separately. Peak order is a display choice. Persistent IDs carry identity. The [proposed HDF5 layout](roadmap.md#b3--proposed-hdf5-layout) is a starting design. File format details, quality thresholds and confidence calibration remain open.
+Keep a variable number of detections per pixel alongside the input and whole-distribution moments. Store sampled height, fitted amplitude, summed intensity and model integral separately. Peak order is a display choice. Persistent IDs carry identity. The [proposed HDF5 layout](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/roadmap.md#b3--proposed-hdf5-layout) is a starting design. File format details, quality thresholds and confidence calibration remain open.
 
 A narrow, tall peak can have less integrated signal than a broad, lower peak. Retain both and allow either ranking to be reproduced. Preserve the detection count before any cap and flag possible truncation. A fitted Gaussian component is a candidate explanation for a signal. It does not by itself identify a physical domain.
 
@@ -50,7 +50,7 @@ Checked locally on 2026-12-16. These findings apply to the listed code paths. Th
 
 - properties.peaks (local only) handles one, two or three motor dimensions per detector pixel. It optionally thresholds and smooths the data. Each nonzero sample follows the highest-valued neighbor uphill until it reaches a local maximum or an existing label. Each sample receives a single domain label.
 - For each domain it accumulates intensity-weighted coordinates and covariance, the sampled maximum and its position, integrated signal and support size. The feature code sorts by descending sum_intensity and keeps up to k domains per pixel, with k = 3 by default. The older gaussian_mixture function delegates to peaks. This path uses discrete segmentation. Gaussian mixture fitting estimates fractional membership for overlapping components.
-- The previous TF57 calculation used [whole-distribution moments](reconstruct_tf57.py). The midlayer [strain calculation](midlayer/render.py) used the ccmth mean after angular summation. Neither provides a catalog of individual φ–μ peaks.
+- The previous TF57 calculation used [whole-distribution moments](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/reconstruct_tf57.py). The midlayer [strain calculation](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/midlayer/render.py) used the ccmth mean after angular summation. Neither provides a catalog of individual φ–μ peaks.
 
 ## D05
 
@@ -70,7 +70,7 @@ A projection peak may have support at several depths. Keep all plausible associa
 
 **Accepted · 2026-12-16 · Project control — Release a few tasks at a time.**
 
-Planning and discussion are separate from experimental release. The [roadmap](roadmap.md) lists the next proposed batch. Keep the Darfix and DARLING environments separate. Follow AGENTS.md (local only) for all filesystem and image handling.
+Planning and discussion are separate from experimental release. The [roadmap](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/roadmap.md) lists the next proposed batch. Keep the Darfix and DARLING environments separate. Follow AGENTS.md (local only) for all filesystem and image handling.
 
 ## Updating this record
 
