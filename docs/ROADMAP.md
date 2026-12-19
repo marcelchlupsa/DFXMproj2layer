@@ -67,9 +67,11 @@ The [strain-free cube demonstration](reports/active-benchmarks.md#strain-free-cu
 
 ### 3B · Inclined interface and layer sampling
 
-**3B.1–3B.2 complete.** See the [1×1 and slab report](reports/s05-interface.md). Stop before 3B.3. Use Astra High to specify section direction and truth labels, Sol High to implement the comparison, then Astra High to review discrepancies.
+**3B.1–3B.5 complete.** The [15-grain cube and slab review](reports/grain-cube.md) distinguish angular merging from missing illumination. See the [1×1 and slab report](reports/s05-interface.md), [synthetic sheet comparison](reports/s05-sheets.md) and [error budget](reports/s05-budget.md). Stop before 3C. Recommend Astra High to design noise and threshold controls on release.
 
-For 3B.3 review the [TF57 flowchart and geometry](reports/tf57-registration.md) first. Preserve the 3B.2 ray convention. Distinguish boundary motion with beam depth from motion with sheet height. Include a height-invariant control and a case with a moving boundary across sections. Check the orientation relative to the diffracted ray. No sheet simulation has been run.
+The [3D view and signed mixing test](reports/s05-volume.md) extend the interpretation of 3B.4. The 3B.5 cube uses convex grains without fingers. Preserve physical steps and defer GND correction.
+
+3B.3 retained the 3B.2 ray convention and separated boundary motion with depth from motion with height. 3B.4 used the saved individual sheets and unconstrained weighted sums. Keep the [experimental registrations](reports/tf57-registration.md) separate.
 
 1. **Define exact geometry.** Begin with a constant-thickness slab. Let x denote transverse position and z depth along a parallel projection ray from 0 to T. Put B on the side x ≥ x₀ + s(z − T/2). For nonzero s the projected overlap is W = |s|T. The B chord fraction is clip(½ + (x − x₀)/W, 0, 1). Use s = 0 as the sharp step control. Reverse s to test the depth-order ambiguity. These synthetic axes need an explicit mapping before any comparison with experimental samz.
 2. **Forward project.** Reuse the normalized 27/28 and 30/31 templates. With equal scattering and uniform illumination the B intensity fraction equals the chord fraction. Set W = 20 µm to reproduce the 3A ramp. Independently integrate ray intersections and check total path and intensity conservation. Then vary the per-length intensity ratio r. The B signal fraction for chord fraction f is rf/(1 − f + rf). Keep absolute intensity too.
@@ -83,6 +85,8 @@ Proposed follow-ups include noise and threshold sensitivity in 3C, controlled wi
 
 ### 4 · Experimental validation
 
+For future review, compare peak-count and integrated-intensity coverage on common masks. Compare equivalent section diameters with directional intercepts for lamellae and narrow β regions. Treat the owner's surface versus bulk precipitation interpretation as a hypothesis. Verify sheet width, aperture transmission and registration before comparing the 1 µm 10× sequence with 2× layers. If using different ccmth values by height, account for the change in scattering angle and objective acceptance. Treat unexplained residual intensity as unlocalized until there is independent spatial evidence.
+
 Follow secondary peaks across changes in dominance. Score support edges, rank crossovers, projected overlap widths and physical subgrain-boundary hypotheses separately against multi-peak layers. Check angular tolerance, registration uncertainty, threshold sensitivity and unsuitable geometry. Infer inclination only for simple cases with independent path constraints and evidence for contact. Overlap alone allows separated objects.
 
 ### 5 · Population-resolved gradients and GND
@@ -95,4 +99,4 @@ Report where tracking secondary populations improves or degrades boundary and cu
 
 ### 7 · Conditional in situ application
 
-Connect to complementary HEDM. Which β populations accommodate deformation around FCC α precipitates? During precipitation, dissolution and recovery, do relative energy differences precede boundary migration or consumption? The owner reports poor SNR and extensive masks at nominal 500, 700 and 800 °C. Track visibility and censoring before declaring disappearance. Seek independent structural evidence for migration or consumption. Test whether recovery could concentrate measurable curvature into boundaries even as total dislocation content falls. The ex situ state followed dissolution and slow quenching with apparent renewed α precipitation. It cannot serve as a known fully β reference. Separate changes in β volume, angular redistribution, acceptance and signal loss before α-fraction inference.
+The owner confirmed that HEDM is unavailable for this experiment. Which β populations accommodate deformation around FCC α precipitates? During precipitation, dissolution and recovery, do relative energy differences precede boundary migration or consumption? The owner reports poor SNR and extensive masks at nominal 500, 700 and 800 °C. Track visibility and censoring before declaring disappearance. Seek independent structural evidence for migration or consumption. Test whether recovery could concentrate measurable curvature into boundaries even as total dislocation content falls. The ex situ state followed dissolution and slow quenching with apparent renewed α precipitation. It cannot serve as a known fully β reference. Separate changes in β volume, angular redistribution, acceptance and signal loss before α-fraction inference.

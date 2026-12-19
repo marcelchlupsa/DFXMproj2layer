@@ -71,3 +71,55 @@ $slab = 'results/synthetic/3b2-v2'
 .\.venv-darling\Scripts\python.exe -I -B .\experiments\project_s05_interface.py $single $slab
 .\.venv-darling\Scripts\python.exe -I -B .\experiments\render_s05_interface.py $single $slab
 ```
+
+### Synthetic sheet sampling
+
+See the [3B.3 report](../docs/reports/s05-sheets.md) and existing `results/synthetic/3b3-v1` first. The run uses the frozen 3B.2 projection and checks the 3A parent header. It has no experimental registration dependency. With the workspace cache settings, use a new destination for any repeat.
+
+```powershell
+$sheets = 'results/synthetic/3b3-v2'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\sample_s05_sheets.py $sheets
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\render_s05_sheets.py $sheets
+```
+
+In `sheets.h5`, `continuous/<plane>/truth_um` and `pitch_<p>/<plane>/{sheet_um,estimate_um}` store the A and B coefficients. For any pair and ratio reconstruct the full angular signal with `(coefficients * [1, r]) @ profiles[pair]`. Use the stored axes and µ-fast flattening. The nominal `pitch_5/height/example` group also stores explicit close-pair angular arrays. For every pitch, `height_um`, `support_t_um` and `gap_um` preserve center heights, clipped ray intervals and total unsampled length. Zero-width intervals indicate no illumination. The independent Gauss–Legendre check in the v1 report was performed separately.
+
+### Synthetic error budget
+
+Review the [3B.4 report](../docs/reports/s05-budget.md) and saved `results/synthetic/3b4-v1` first. The three commands use the frozen 3b3-v1 inputs, check producer hashes and create fresh outputs. Use project-local cache settings from [setup](../SETUP.md).
+
+```powershell
+$budget = 'results/synthetic/3b4-v2'
+$env:NUMBA_NUM_THREADS = '4'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\score_s05_budget.py $budget
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\review_s05_budget.py $budget
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\render_s05_budget.py $budget
+```
+
+In `budget.h5`, `index[ratio,plane,scan,v,u]` selects one row of `weights` and of each per-map catalog in `results/<pair>`. Scan 0 is continuous. The next 56 scans follow the stored pitch order, with phase varying fastest. Native domain labels 1 and 2 index the two domain slots after subtracting one. Zero denotes missing assignment or a tied rank. `cells` indexes flattened φ-major, μ-fast angular cells. `mass` resolves domain by true component. Per-ratio groups r0, r1 and r2 correspond to 0.5, 1 and 2. Row metrics follow plane, scan, v with final pairs for brackets or midpoint and width. True references omit scan. Per-pitch hit counts and bounds follow phase, v, u, component. The v1 label replay and figure hash check in verification.json were separate checks.
+
+### Synthetic volume and gradient check
+
+See the [3D view and results](../docs/reports/s05-volume.md). Use the [local cache settings](../SETUP.md) and a fresh output directory. The first command uses the existing 3b4-v1 catalog. The second uses the Darfix environment for the HSV key and writes two PNGs and a standalone HTML viewer.
+
+```powershell
+$volume = 'results/synthetic/volume-v2'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\s05_geometric_gradient.py $volume
+.\.venv-darfix\Scripts\python.exe -I -B .\experiments\render_s05_volume.py $volume
+```
+
+### Synthetic polycrystal tests
+
+See the [3B.5 report](../docs/reports/grain-cube.md). Use the [local cache settings](../SETUP.md) from the repository root. Keep the saved 3b5-v1 run intact. Choose a fresh directory. The first command creates the cube independently. The slab and angular commands require the local 3a-1x1-v1, 3b2-v1 and 3b3-v1 parents as a set. These private products are excluded from Git. The geometry tests run without them.
+
+```powershell
+$cube = 'results/synthetic/3b5-v2'
+$env:NUMBA_NUM_THREADS = '4'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\build_grain_cube.py $cube
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\review_s05_slab.py $cube
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\orient_grain_cube.py $cube
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\render_grain_cube.py $cube
+.\.venv-darling\Scripts\python.exe -B -m unittest discover -s tests -v
+```
+
+In grains.h5, initial and extended contain face meshes by zero-based grain ID. Vertices and seeds use D,U,H in µm. The uint8 labels use H,U,D with cell centers in centers_um. ID 0 denotes the center grain. In row.npz, lengths_um uses column then ID, profiles use ID,φ,μ and intensity and labels use column,φ,μ. Domain labels are local to each column. In slab.npz, mae uses pitch, slope, phase and intensity holds the continuous and two weighted μ profiles. These are synthetic fixtures outside the persistent observation schema.

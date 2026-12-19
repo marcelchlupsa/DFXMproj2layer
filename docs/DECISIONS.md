@@ -150,3 +150,37 @@ Following the owner review of D51, use the largest assigned sum as the preferred
 ### D54 · Registration and depth review · 2026-12-18
 
 The owner requested a flowchart and a main commit and push through D52. Preserve the [two registrations](reports/tf57-registration.md) separately. A layer match constrains a position along the projection ray subject to registration uncertainty. Counting matches alone cannot establish chord length. For a future 3B.3 design distinguish the boundary slopes along the incident beam and across sheet heights. D52 remains the computational stop.
+
+### D55 · Synthetic sheets only · 2026-12-18
+
+The owner released 3B.3 only. Use D54's nominal 18.01727° outgoing rays through the 100 µm slab. Compare depth-only, height-only, combined and mirrored tilts, a flat step and a tilted plane parallel to the rays. Keep the 3B.2 transverse positions, angular profiles, masks and ratios. Compare the central row and two rows displaced by ±5 µm in the object plane. Use a unit-peak Gaussian intensity profile with provisional 0.5 µm FWHM, explicitly truncated at ±4σ to define gaps. Translate a regular sheet lattice through eight phases. Include 5 µm spacing and coarser and denser controls. Weight the sum by spacing divided by integrated beam width, retaining partial edge exposures and absolute intensity. No renormalization to known thickness, detection, experimental registration or PCT coupling.
+
+### D56 · Synthetic sampling review · 2026-12-18
+
+The [3B.3 comparison](reports/s05-sheets.md) reproduced the continuous reference. Equal central-row slopes concealed distinct plane orientations. Retain displaced rows and explicit gaps because sheet placement alone can remove a short component. Separate finite-sheet sampling from domain assignment in future tests. Stop before 3B.4.
+
+### D57 · Synthetic error budget · 2026-12-19
+
+The owner released 3B.4 with four figures and confirmed that this experiment has no HEDM. Freeze the 3B.3 geometry, templates, masks and illumination. Assume full objective transmission for the synthetic layer signals, conditional on the frozen template shapes. Sheet intersection, aperture transmission and peak detection are distinct. Keep one nominal scattering angle. Defer height-specific ccmth, experimental 10× data, PCT coupling, darkmod, decomposition and noise tests.
+
+Compare all retained angular cells, dominant sum, dominant height and separate peaks. Use the two pure flank centers as ideal association references. For a resolved pair require one center strictly within half the separation of each reference. Treat single maxima within mixed signals as unresolved for scoring. Report coverage, ties and switches alongside errors. Estimate material fraction both assuming equal yield and correcting by the known synthetic ratio. Compare the support midpoint and width with the known interface and rank changes with both geometric and equal-signal positions. Measure sheet misses by component count and continuous integrated signal separately. This decision does not change the historical S05 eligibility rule.
+
+### D58 · Review of the synthetic error budget · 2026-12-19
+
+The [four comparisons](reports/s05-budget.md) show a loss of coverage from sparse sampling and a separate loss from angular merging. Retain ties, missing observations, both primary rankings, common-support errors and known-template limitations. Include reversed depth orders when testing orientation ambiguity because the original six planes lack those alternatives at fixed row dependence. Keep the measured S05 count statistic separate from the synthetic loss of integrated intensity. No experimental inversion was performed. Stop before 3B.5.
+
+### D59 · Slab visualization and mixing term · 2026-12-19
+
+The owner requested a min–max mosaicity view and a geometric subtraction check. Use the 3B.4 combined tilt and close 30/31 pair. Draw the analytic slab between the outer sampled rows. Use the existing Darfix HSV convention with ranges fixed to the two true angular centers. Compare signed whole-map COM differences using known mixture geometry, assumed equal yield and finite-sheet weights. Do not adjust physical boundary jumps, rank changes or production GND inputs. The owner excludes fingers from the next synthetic microstructure. No new microstructure or 3B.5 review is released.
+
+### D60 · Stage 3B.5 release · 2026-12-19
+
+The owner released the review and requested a center grain with 14 neighboring tetrakaidecahedra, extended outward to form a cube. Use regular truncated octahedra in a body-centered cubic seed arrangement. Take a 30 µm seed lattice constant inside a 100 µm cube, with a separate 0.5 µm label raster. Extend outer cells by continuing the shared perpendicular bisectors to the cube walls. Preserve the unextended cluster and check every original contact. Use grain ID colors for the geometry. Keep the angular review on the known two-population fixture. No arbitrary assignment of measured peaks to the new grains, fingers, GND correction, experimental inversion or 3C.
+
+### D61 · Synthetic orientations and pause · 2026-12-19
+
+The owner added angular assignments to D60. Use fixed synthetic φ, μ centers with wide and close separations from 3B.2 on one ray. Assume circular Gaussian intensity with illustrative 0.34° FWHM, equal integrated yield per µm, full acceptance and the saved motor grid. Keep all DARLING domains. These are two angular coordinates per grain. No experimental grain identities or full lattice rotations are implied. Save and pause after this operation.
+
+### D62 · Complete 3B.5 and checkpoint · 2026-12-19
+
+The owner lifted the D61 pause and authorized publication through 3B.5. Reuse verified numerical products, distinguish exploratory work from validation and finalization, and consolidate documentation at checkpoints. Keep the continuous cube example separate from the two-grain sampling controls because the path lengths and profiles differ. See the [review](reports/grain-cube.md). Stop before 3C.

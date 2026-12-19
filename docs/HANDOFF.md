@@ -1,10 +1,20 @@
 # Rolling handoff
 
-**2026-12-18 · Main checkpoint through 3B.2.** The owner authorized commit and push from main following 55bd3ab. Check Git for publication state. The tag `post-consolidation-2B` stays at 55bd3ab. No tag changes or 3B.3 work. See the [flowchart](reports/tf57-registration-v1.png), [geometry review](reports/tf57-registration.md), [roadmap](ROADMAP.md), [decisions](DECISIONS.md) and [data contract](DATA_MODEL.md).
+**2026-12-19 · 3B.5 complete.** Checkpoint on main under `synthetic-polycrystal-tests` covers 3B.3–3B.5 since 504f09b. See [D60–62](DECISIONS.md), [review and figures](reports/grain-cube.md) and [reproduction](../experiments/README.md#synthetic-polycrystal-tests).
 
 ## Where to resume
 
-Await owner release for 3B.3. Specify the relation of the ray, sheet normal and boundary tilt first. The [3B.2 slab](reports/s05-interface.md) has no discrete sheets. Keep the historical [4×4 comparison](reports/s05-mixture.md), single-pixel replay and slab outputs intact. D53 prefers integral ranking going forward and retains height as an option. No production change. All 26 tests passed with the documented command.
+Wait for owner release before 3C. Recommend Astra High for the noise and threshold design. Keep GND correction, mixed-peak decomposition and experimental integration deferred. The owner excluded fingers. Use the revised [working agreement](../AGENTS.md) to size work to the requested result.
+
+Preserve the local `results/synthetic/3b5-v1/` and its parents. All 47 tests passed. Independent checks matched all 8 million labels and confirmed four angular maxima from five grains at U = 8 µm, v = 0. G0 and G9 merge. One negligible unlabeled tail cell elsewhere is recorded in row.json. The separate slab control matched saved sheet lengths exactly. Its worst mean absolute share error fell from 4.66 percentage points at 5 µm pitch to 2.39 × 10⁻⁶ points at 0.125 µm.
+
+The [3D volume and geometric subtraction check](reports/s05-volume.md) uses the earlier two-grain slab. The analytic full-COM mixing term cancels on the fixed slab. Raw sheet estimates amplify local slope errors. No production correction.
+
+At 5 µm spacing and equal yield, 244 of 3,808 mixed cases missed the shorter chord. Another 849 close-pair cases merged after summation. These are synthetic grid frequencies. Preserve 3b4-v1 and its parents. See D57–58 and [commands](../experiments/README.md#synthetic-error-budget). No HEDM exists for this experiment. Full layer aperture transmission was assumed. Height-specific ccmth, experimental 10× comparisons, PCT coupling and any new calibration remain deferred.
+
+The [3B.3 sheet study](reports/s05-sheets.md) explains the [horizontal sections](../results/synthetic/3b3-v1/figures/sections.png) and [short chord](../results/synthetic/3b3-v1/figures/sampling.png). The central row alone cannot separate the chosen depth and height tilts. A 2.5 µm grid shift missed a 5 µm B chord.
+
+The [3B.2 slab](reports/s05-interface.md) is the continuous reference. Keep the historical [4×4 comparison](reports/s05-mixture.md), single-pixel replay and slab outputs intact. D53 prefers integral ranking going forward and retains height as an option. No production change.
 
 The 1×1 replay retained all 16 saved P05 pixels. Of 123 local detections, 44 are eligible and 20 pass the strict layer test. No site repeats both 27/28 matches. Inspect the [two-center jump](../results/synthetic/3b2-v1/figures/jump.png) and [continuous projection](../results/synthetic/3b2-v1/figures/slab.png). The close pair gave two detections at 29 of 39 mixed positions for equal scattering. Both wide controls gave 39. All 26 tests passed. Preserve results/synthetic/3a-1x1-v1 and 3b2-v1.
 

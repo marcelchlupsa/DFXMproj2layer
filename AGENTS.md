@@ -8,12 +8,22 @@ Read [handoff](docs/HANDOFF.md), [roadmap](docs/ROADMAP.md), [decisions](docs/DE
 
 When designing a task, suggest a model and reasoning level suited to its work. These are recommendations, not automatic delegation or a release of the task. The owner may choose another model.
 
-- Astra with High or Extra High reasoning for scientific investigation, mathematical formulation, assumptions and implementation specifications.
-- Sol with Medium or High reasoning for implementing a specification, executing tests and resolving routine bugs.
+- Astra High for scientific investigation, mathematical formulation, assumptions and implementation specifications. Reserve Extra High for difficult unresolved scientific questions.
+- Sol High for implementing an agreed scientific specification. Use Sol Medium for routine tests, debugging and plots.
 - Astra with High reasoning for scientific correctness review when warranted.
 - Terra or Luna with Low or Medium reasoning for documentation, housekeeping and Git checkpoints.
 
-For example, recommend Sol with High reasoning for Stage 0B.4 regression execution, with Astra at High for a scientific review when warranted.
+## Efficient use of context and computation
+
+Match effort to the requested deliverable. A task may cover several levels in one pass. Avoid extra approval points.
+
+- **Explore** with a minimal implementation, essential numerical checks and a single diagnostic figure when useful.
+- **Validate** with targeted regression tests and the sensitivity checks or scientific review needed to support the claim.
+- **Finalize** with the requested figures, reproducible commands, appropriate suite checks and one documentation update at the checkpoint. Publish only with authorization.
+
+Skip unsolicited analyses and visualizations. Reuse checked intermediate products for plotting. Keep detailed diagnostics in local logs and return short summaries. Reuse interpreter and dependency checks during the same session while the environment is unchanged. Recheck on a change of interpreter, dependency or evidence of drift.
+
+For previously reviewed sources, revisit only the sections relevant to the current claim. Refresh evidence when the question, source or software changes. Consolidate documentation at milestones, scope changes and stops. Keep the handoff sufficient to start a fresh conversation without importing the entire discussion.
 
 ## Technical references are mandatory
 

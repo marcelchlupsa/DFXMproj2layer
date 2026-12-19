@@ -1,5 +1,13 @@
 # Focused tests
 
+[Synthetic cube tests](test_grain_cube.py) cover the center, contacts, containment, sections, raster order, tie handling, oblique rays and invalid geometry.
+
+[Geometric gradient fixtures](test_geometric_gradient.py) check clipping, sign reversal of the boundary tilt, preservation of a known slope and the finite-difference product rule.
+
+[3B.4 tests](test_error_budget.py) cover scattering inversion, ties, overlap censoring, first and last sheet constraints, label permutations, ranking and unresolved associations.
+
+[Sheet tests](test_sheets.py) cover finite beam integration, partial edge sheets, independent quadrature, tilted boundaries, gaps, the dense limit and invalid geometry.
+
 [Interface tests](test_interface.py) check mirrored slopes, a sharp interface, unequal scattering, signal conservation and invalid inputs.
 
 [Stage 3A tests](test_mixture.py) check a known COM gradient, constant weights, motor order, intensity normalization, ties, unequal rankings and invalid input.

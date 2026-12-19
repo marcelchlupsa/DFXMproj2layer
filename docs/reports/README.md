@@ -1,5 +1,13 @@
 # Evidence guide
 
+The [3B.5 synthetic polycrystal tests](grain-cube.md) follow a ray through five grains and review how slab sampling errors vary with inclination, offset and pitch.
+
+The [3D mosaicity and geometric mixing check](s05-volume.md) distinguishes the true orientation step from the projected COM ramp and tests signed subtraction.
+
+The [3B.4 error budget](s05-budget.md) compares synthetic sampling, peak detection, apparent gradients, boundary estimates and depth ambiguity.
+
+The [3B.3 synthetic sheet experiment](s05-sheets.md) compares finite exposures, weighted projection estimates and continuous truth across six boundary orientations.
+
 The [TF57 flowchart](tf57-registration-v1.png) and [geometry notes](tf57-registration.md) connect the two registrations and distinguish ray length from sampled height.
 
 The [single-pixel S05 and slab study](s05-interface.md) compares spatial binning, peak ranking and angular separation through Stage 3B.2.

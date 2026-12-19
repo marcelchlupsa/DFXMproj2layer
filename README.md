@@ -1,6 +1,6 @@
 # DFXMproj2layer
 
-Does tracking multiple diffraction populations improve the accuracy and representativeness of quantitative microstructure measurements from dark-field X-ray microscopy (DFXM) projections? We study the BCC β matrix of CuAlMn shape-memory alloy through the 110 reflection, in parallel with high-energy diffraction microscopy (HEDM).
+Does tracking multiple diffraction populations improve the accuracy and representativeness of quantitative microstructure measurements from dark-field X-ray microscopy (DFXM) projections? We study the BCC β matrix of CuAlMn shape-memory alloy through the 110 reflection. This experiment has no high-energy diffraction microscopy (HEDM) data.
 
 The ex situ benchmark pairs TF57 redo 8.1 with 48 measured 2× layers. The first comparison is between whole-distribution centers, one dominant peak and tracked populations. Tests address boundary location, population overlap and eventually lattice curvature. Conditional depth associations can help with these tests. A single projection cannot generally establish unique depth.
 
