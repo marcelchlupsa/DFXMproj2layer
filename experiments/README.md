@@ -28,3 +28,46 @@ $env:OPENBLAS_NUM_THREADS = '1'
 .\.venv-darling\Scripts\python.exe -I -B .\experiments\export_pct.py $run
 .\.venv-darling\Scripts\python.exe -I -B .\experiments\check_pct.py $run
 ```
+
+### Stage 2C
+
+See the [existing comparison](../docs/reports/pct-contrast.md) first. These commands use the private 2B v1 files and their hashes. The scripts share the RUN constant in fit_pct_contrast.py. Use a fresh run name there for any authorized repeat. Each command expects its predecessor to have succeeded. The independent interpolation and depth checks in verification.json were separate checks on the exported data.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS = '1'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\fit_pct_contrast.py
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\fit_pct_contrast.py --affine
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\fit_pct_contrast.py --wider
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\score_pct_contrast.py
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\render_pct_contrast.py
+```
+
+### Stage 3A
+
+See the [S05 mixture study](../docs/reports/s05-mixture.md) and existing local run `results/synthetic/3a-v1/`. For a repeat use the project cache settings in [setup](../SETUP.md), the preserved 0B.4 numerical manifest and local inputs. Set a fresh run path. The renderer reads the numerical run and creates its figures subdirectory.
+
+```powershell
+$env:NUMBA_CACHE_DIR = "$PWD\.dfxm\numba"
+$env:NUMBA_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:MPLCONFIGDIR = "$PWD\.dfxm\mpl"
+$run = 'results/synthetic/3a-v2'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\s05_mixture.py $run
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\render_s05_mixture.py $run
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\explain_s05_mixture.py $run
+```
+
+The last command reads the saved 3A arrays and S05 catalog, verifies parent hashes and checks domain integrals against the COM. It creates the P05 evidence map and three-panel blend explanation under `explanation-v3/` inside a fresh run.
+
+### Single-pixel replay and continuous projection
+
+See the [3A and 3B.2 results](../docs/reports/s05-interface.md). The first command reads the original 3a-v1 profiles and the historical 1×1 cache. Use the local cache settings above and fresh run paths for a repeat. The renderer saves both sets of figures under the slab run.
+
+```powershell
+$single = 'results/synthetic/3a-1x1-v2'
+$slab = 'results/synthetic/3b2-v2'
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\s05_single.py $single
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\project_s05_interface.py $single $slab
+.\.venv-darling\Scripts\python.exe -I -B .\experiments\render_s05_interface.py $single $slab
+```

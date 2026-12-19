@@ -4,6 +4,11 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 
 | Date | Work completed |
 |---|---|
+| 2026-12-18 | Prepared the main checkpoint through 3B.2. Added the [TF57 registration flowchart and depth interpretation](docs/reports/tf57-registration.md), documented the S05 ranking review and left 3B.3 pending. |
+| 2026-12-18 | Replayed [S05 at 1×1 and projected the continuous slab](docs/reports/s05-interface.md). Compared separated and close angular pairs. Stopped after 3B.2. |
+| 2026-12-18 | Mapped [P05 projection and layer evidence](docs/reports/s05-mixture.md#what-the-projection-replay-checked), illustrated three readings of the same mixture and outlined [3B](docs/ROADMAP.md#3b--inclined-interface-and-layer-sampling). |
+| 2026-12-18 | Completed the [3A S05 mixture study](docs/reports/s05-mixture.md) using TF57 8.1 and four measured layer sources. Verified all 15 P05 assignments and 123 synthetic profiles. |
+| 2026-12-18 | Published main and post-consolidation-2B at 55bd3ab. Completed the local [2C comparison](docs/reports/pct-contrast.md), checked lamellar correspondence and thresholds, and paused for owner review. |
 | 2026-12-18 | Verified [PCT depth coverage](docs/reports/pct-registration.md#depth-and-lateral-coverage-check) for both fits and prepared the post-consolidation 2B checkpoint. |
 | 2026-12-18 | Replayed the [PCT registration](docs/reports/pct-registration.md), corrected the voxel pitch and compared rigid image refinement on 11 reserved sections. Awaiting review. |
 | 2026-12-18 | Owner closed the strain-gradient investigation. Added the two ID03 papers to the bibliography. |

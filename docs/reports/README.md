@@ -1,5 +1,13 @@
 # Evidence guide
 
+The [TF57 flowchart](tf57-registration-v1.png) and [geometry notes](tf57-registration.md) connect the two registrations and distinguish ray length from sampled height.
+
+The [single-pixel S05 and slab study](s05-interface.md) compares spatial binning, peak ranking and angular separation through Stage 3B.2.
+
+The [3A S05 mixture study](s05-mixture.md) separates whole-profile COM motion, peak switching and domain-center errors with fixed input angles.
+
+The [2C registration comparison](pct-contrast.md) covers lamellae, shared interior contrast, noisy layers, threshold sweeps and the limits of the affine fit.
+
 Stage 0B.4 verified reproducibility for selected TF57 and S05 products. The [audit](../audits/stage-0b4.md) records the preserved inputs, checks and limits.
 
 The [PCT registration report](pct-registration.md) covers the MATLAB replay, fixed-pitch correction and the rigid image fit on the existing reconstruction.

@@ -55,15 +55,31 @@ The [fixed-pitch and image fits](reports/pct-registration.md) cover the required
 
 ### 2C · Cross-modal registration checks
 
-Use Astra High for the scientific review and Sol High for implementation. Test contrast thresholds on the existing DFXM crop, report noisy sections separately and compare repeated precipitate features across adjacent layers. Prioritize the high-index lamellar structure. Keep validation layers separate from tuning. Check sensitivity to the apparent diameter difference. Stop before adopting a production transform or assigning phases.
+**Paused after the [2C registration comparison](reports/pct-contrast.md).** The affine test improved lamellar alignment, with substantial shear. Retain the 2B reference. Proposed review with Astra High would check the section geometry and independent correspondences before deciding on calibration or β thresholds. Await owner release.
 
 Deferred work includes recovering material support and incident-direction chords from independent geometry. Start with transmission exp(−µL) for the total incident chord L. The nominal 120–140 µm diameter targeted roughly 4% transmission at 19 keV. Verify attenuation before inference. A common attenuation factor cannot separate the contributions of populations at different depths. Later consider separate paths to and from the scattering point. Missing β signal alone is insufficient to label α.
 
 ### 3 · Limited synthetic tests
 
-The owner requested an isolated [strain-free cube demonstration](reports/active-benchmarks.md#strain-free-cube). It checks the shift and inversion for a uniform square projection with a single perfect reflection. The remaining synthetic studies await release.
+The [strain-free cube demonstration](reports/active-benchmarks.md#strain-free-cube) checks the shift and inversion for a uniform square projection with a single perfect reflection.
 
-Use a few known inclined interfaces, overlaps, unequal scatterers and controlled angular gradients. Compare simple geometric projections of measured angular profiles with known population and boundary locations. Include two populations with fixed angular centers and varying intensity ratios. Measure the apparent COM gradient and dominant-peak jump against the known zero gradient within each population. Vary sheet sampling, thresholds and rank crossover. Record misses, false joins and localization error. Defer complex many-grain generation, mixture development, phase fields and darkmod.
+**3A complete for review.** The [S05 mixture study](reports/s05-mixture.md) quantifies false COM gradients, rank jumps and merged detections with two fixed input centers. The 2C affine candidate was not used.
+
+### 3B · Inclined interface and layer sampling
+
+**3B.1–3B.2 complete.** See the [1×1 and slab report](reports/s05-interface.md). Stop before 3B.3. Use Astra High to specify section direction and truth labels, Sol High to implement the comparison, then Astra High to review discrepancies.
+
+For 3B.3 review the [TF57 flowchart and geometry](reports/tf57-registration.md) first. Preserve the 3B.2 ray convention. Distinguish boundary motion with beam depth from motion with sheet height. Include a height-invariant control and a case with a moving boundary across sections. Check the orientation relative to the diffracted ray. No sheet simulation has been run.
+
+1. **Define exact geometry.** Begin with a constant-thickness slab. Let x denote transverse position and z depth along a parallel projection ray from 0 to T. Put B on the side x ≥ x₀ + s(z − T/2). For nonzero s the projected overlap is W = |s|T. The B chord fraction is clip(½ + (x − x₀)/W, 0, 1). Use s = 0 as the sharp step control. Reverse s to test the depth-order ambiguity. These synthetic axes need an explicit mapping before any comparison with experimental samz.
+2. **Forward project.** Reuse the normalized 27/28 and 30/31 templates. With equal scattering and uniform illumination the B intensity fraction equals the chord fraction. Set W = 20 µm to reproduce the 3A ramp. Independently integrate ray intersections and check total path and intensity conservation. Then vary the per-length intensity ratio r. The B signal fraction for chord fraction f is rf/(1 − f + rf). Keep absolute intensity too.
+3. **Sample independently.** Compute sheet intersections using a declared section direction and a finite beam profile. Start with the provisional 0.5 µm FWHM and 5 µm interval. Vary spacing and offset relative to the interface. Preserve unsampled gaps. Compare the true continuous projection, a thickness-weighted approximation from sheets and individual sheet measurements. Keep angular templates and masks fixed initially. The PCT affine fit is not a prerequisite.
+4. **Separate errors.** Compare known chord fractions, true signal fractions, assigned domain fractions and reconstructed fractions. Measure interface midpoint and width errors, COM gradient, rank crossover displacement, within-domain drift, missed or merged components and ambiguity. Report unique winners and ties. Compare against both the geometric midpoint and the expected equal-signal point. Hold noise and threshold sweeps for 3C.
+5. **Review.** Deliver a cross-section with rays and sheets, corresponding angular profiles, and an error plot versus inclination and sampling offset. Check the sharp step, mirrored slopes, the 3A limit and convergence with dense sampling. Stop before experimental inversion.
+
+### Later synthetic tests
+
+Proposed follow-ups include noise and threshold sensitivity in 3C, controlled within-population angular gradients and registration uncertainty. Record misses, false joins and localization error. Defer complex many-grain generation, mixture development, phase fields and darkmod.
 
 ### 4 · Experimental validation
 

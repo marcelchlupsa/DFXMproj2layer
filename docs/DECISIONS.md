@@ -106,3 +106,47 @@ Following D42, keep the [fixed-pitch fit](reports/pct-registration.md) as a prov
 ### D44 · Post-consolidation 2B · 2026-12-18
 
 The owner authorized the consolidated checkpoint through 2B. Preserve stage-0b4 as the historical tree. The [coverage check](reports/pct-registration.md#depth-and-lateral-coverage-check) supports retaining the existing DFXM crop and extended PCT depth for 2C. The owner suspects noise outside the crop. Avoid fitting thresholds to noisy sections or treating absent diffraction as a phase label.
+
+### D45 · Registration sensitivity design · 2026-12-18
+
+Following D44, use more than 650 positive exterior pixels as a dataset-specific flag after inspecting the counts. Set aside one-based sections 1, 41 and 42. Also keep the first 16 sections diagnostic and retain D42's reserved sections. Fit on the remaining sections 17–48. Summarize layers 37–48 separately. Compare fixed-pitch rigid alignment with an exploratory fit allowing bounded axis scale changes. Freeze one transform per volume. Check signed internal contrast, threshold sensitivity, boundary distances and depth continuity. Treat any scale change as evidence to investigate calibration or model assumptions. No calibration or phase assignment is authorized by an improved fit.
+
+### D46 · Depth dependence · 2026-12-18
+
+After D45, training sections 43, 44 and 46 still show a competing band-pass correlation maximum displaced by roughly (−13, +10) µm. Periodic lamellae may alias. Test one global affine adjustment allowing depth-dependent lateral displacement. Compare the original and offset starts on training contrast only. Evaluate the frozen candidates together. Never shift individual test layers to optimize their scores.
+
+Both affine starts reached the 8° X rotation-vector and 20% Z-to-Y shear bounds. Check once with limits of 18° and 40% before validation. Use the wider fit for illustration if training correlation increases. Keep both matrices and report the bounds. This is a diagnostic of the geometric discrepancy.
+
+### D47 · Stage 2C pause · 2026-12-18
+
+Following D46, retain the [wider affine](reports/pct-contrast.md) for inspection. Internal correlation and original-window Dice improved on every reserved layer. The scale and shear lack independent physical validation. Broader windows increased Dice without improving overall tuned edge distance. Preserve the 2B reference and leave phase segmentation undecided. The owner requested a pause after documentation.
+
+### D48 · Stage 3A fixed centers · 2026-12-18
+
+The owner released 3A directly. Preserve 2C uncommitted. Use S05 P05 (125,100), with the measured 7/8 domains as a control, the strongest D21 qualifying layer source for each as the resolved example, and the previously identified layer 30/31 pair under domain 13 as a blend challenge. Normalize each template to unit discrete sum on the TF57 grid. Vary the second integrated fraction linearly from 0 to 1 across an illustrative 20 µm line sampled every 0.5 µm. Keep the two shapes, centers and combined integral fixed. Compare the whole synthetic COM, known components and newly detected domain rankings. Retain ties and all positive domains. No additional noise, threshold, physical depth inference or material curvature calibration.
+
+### D49 · Stage 3A results · 2026-12-18
+
+The [S05 experiment](reports/s05-mixture.md) reproduces the exact first-moment slope. Report rank changes across unique winners and preserve the intervening equal-integral ties. Keep domain detection, cell reassignment and physical identity distinct. A fixed pair can produce a moving centroid even within a single detected domain. Retain these cases for future controls. No change to the historical support rule or PCT calibration.
+
+### D50 · P05 evidence and proposed 3B comparison · 2026-12-18
+
+Clarified D49 with the [15-domain evidence map and common blend illustration](reports/s05-mixture.md#what-the-projection-replay-checked). Separate projection replay, strict layer support and blend candidates. The 3B plan distinguishes material chord, integrated intensity and assigned domain mass because the 30/31 example changes winner after the known equal-intensity point. Planning only.
+
+### D51 · 1×1 replay and continuous projection · 2026-12-18
+
+The owner requested a 1×1 3A replay and released 3B.1–3B.2 only. Treat P05 as 16 separate saved sites. Recheck D21 at each site. For the 7/8 analogues seek eligible centers within 0.15° of each original center, preferring simultaneous strict 27/28 matches. For the 30/31 stress test use jointly contributing, non-edge layer sources with at least three native cells near the corresponding 4×4 source centers. Prefer the strongest weaker mapped contribution. Record whether a qualifying projection match exists. Compare a wide separation control by translating the second angular profile intact. Hold angular shapes fixed during every sweep. Use a 100 µm ideal slab, a 20 µm nominal overlap, mirrored and sharp controls and relative scattering powers 0.5, 1 and 2. Stop before sheet sampling.
+
+The initial eligibility screen found no saved pixel with both 27 and 28 strict matches. Retain the best partial match at (503,401) for 3A. For 3B use the two strictly supported sources there from 29 and 27 as the wide example, alongside the closest 30/31 scenario and its translated control. No claim of an independently established blend at 1×1.
+
+### D52 · Stop after 3B.2 · 2026-12-18
+
+The [continuous slab experiment](reports/s05-interface.md) reproduced the 1×1 ramp for equal scattering. Moving the second close profile seven μ cells lower restored two maxima throughout the mixed interval. Keep the local-maximum result specific to these sampled shapes and intensity ratios. Preserve both spatial resolutions. No sheet sampling or further stage is released.
+
+### D53 · S05 ranking preference · 2026-12-18
+
+Following the owner review of D51, use the largest assigned sum as the preferred primary in future comparisons and retain maximum height as an option. Preserve historical height-based results, all peak IDs, ties and flags for fewer than three native cells. The [ranking check](reports/tf57-registration.md#s05-review) changes the primary at 111 occupied bins. Revisit weak observations separately at 1×1. Keep 6σ as the baseline. A 3σ comparison, neighboring-profile decomposition and any production default change remain future work.
+
+### D54 · Registration and depth review · 2026-12-18
+
+The owner requested a flowchart and a main commit and push through D52. Preserve the [two registrations](reports/tf57-registration.md) separately. A layer match constrains a position along the projection ray subject to registration uncertainty. Counting matches alone cannot establish chord length. For a future 3B.3 design distinguish the boundary slopes along the incident beam and across sheet heights. D52 remains the computational stop.
