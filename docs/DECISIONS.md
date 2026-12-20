@@ -236,3 +236,7 @@ The [paired study](reports/lamella.md) separates phase connectivity, parent piec
 ### D75 · Registered experimental figure workspace · 2026-12-20
 
 The owner released Work Package A with Model C and fixed tomo3 at native nominal PCT pitch. Use nearest measured layer and detector pixel for angular values. Preserve the corrected 4C.4c threshold, a separate historical PCT window and positive diffraction as provisional DFXM support. The [MATLAB export](reports/registered-volumes.md) is local. This decision applies to the figure workspace. Calibration and interpretation remain open.
+
+### D76 · Synthetic benchmark revision · 2026-12-20
+
+The owner released Work Package B without solver changes. Preserve the historical observations and thresholds. Use the [paired synthetic controls](reports/sudoku-benchmarks.md) to evaluate configurable depth support and resolved-population intensity constraints in the proposed 4C.4f.1. Keep spatial recovery, angular identity, ignorance and competing assignments separate. Neither 3σ nor 6σ is adopted as a new production default.

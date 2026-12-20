@@ -14,6 +14,8 @@ Stages 3A and 3B.1–3B.5 are complete. The [3B.5 cube and slab](reports/grain-c
 
 ## Resume
 
+**Work Package B complete.** Preserve the [benchmark report](reports/sudoku-benchmarks.md), `results/synthetic/work-b-v3` and both frozen suites. Native 1 × 1 at 3σ improved observability but did not generally improve correct recovery. Lower integration thresholds reduced resolved peak intensity bias. The identical-projection boundary pair freezes the depth ambiguity for 4C.4f.1. Review the scope and spatial metrics with Astra High before starting it.
+
 **Work Package A complete.** The [registered volume export](reports/registered-volumes.md) places all 48 excursion-corrected 2× layers and PCT on a common 0.65 µm grid for MATLAB figure preparation. Preserve the local registered-a-v1 product and fine-pitch demonstration. The stage is independent of Sudoku. Pause before 4C.4f.
 
 The [2D.2 shear-free fit](reports/stack-without-shear.md) matched the wider affine's reserved internal correlation. See [2D](reports/stack-displacement.md) for the +14.03 µm samx excursion. Preserve native geometry and `stack-v1` and `stack-noshear-v1` under `results/pct_registration/` with their parents.

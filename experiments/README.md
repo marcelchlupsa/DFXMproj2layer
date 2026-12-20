@@ -291,3 +291,7 @@ $run = 'results/s05-4c4c-v4'
 ## Work Package A
 
 Use [the export and verification procedure](../docs/reports/registered-volumes.md) with `export_registered_stack.py` and `pack_registered_stack.m`. The [MATLAB example](../examples/view_tf57_registered.m) opens the v7.3 workspace and generates matched sections. Keep all derived experimental products under ignored results.
+
+## Work Package B
+
+Follow the [benchmark report](../docs/reports/sudoku-benchmarks.md) for the observation-only experiment, scoring, replay paths and the reserved cases. Work Package B does not release solver development.
