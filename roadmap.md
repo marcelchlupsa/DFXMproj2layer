@@ -4,6 +4,14 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 
 | Date | Work completed |
 |---|---|
+| 2026-12-19 | [4C.4a and 4C.4b](docs/reports/phase-partitions.md) tested PCT edge scores and planar partitions in the synthetic cube. Paused for discussion. |
+| 2026-12-19 | [4C.1–4C.4](docs/reports/s05-inclined.md) tested edge propagation and direct assignment on 25 S05 rows. Paused before layer scoring. |
+| 2026-12-19 | [4B](docs/reports/s05-populations.md) compared candidate populations, depth ordering and both weighting schemes. Owner released 4C.1–4C.4. |
+| 2026-12-19 | [4A](docs/reports/s05-experimental.md) evaluated a limited S05 panel and withheld adjacent sites to check continuity. Owner released 4B. |
+| 2026-12-19 | [3C](docs/reports/s05-blind.md) tested blind projection decomposition against synthetic mixtures and asymmetric singles with S05 backgrounds. Owner released 4A. |
+| 2026-12-19 | [2D.2](docs/reports/stack-without-shear.md) tested inclined sheets and fixed corrections. TF57 shift plus axis scaling recovered the wider affine's internal agreement. Owner reviewed and released 3C. |
+| 2026-12-19 | [2D stack displacement](docs/reports/stack-displacement.md) compared motor trajectories, projection and PCT fits. Native geometry retained through 2D.2. |
+| 2026-12-19 | Documentation and workflow cleanup prepared for owner review. Proposed priorities are recorded in the [active roadmap](docs/ROADMAP.md). No new scientific work was released. |
 | 2026-12-19 | Completed [3B.5 synthetic polycrystal tests](docs/reports/grain-cube.md). Verified 8 million labels, four maxima from five contributions and dense slab convergence. All 47 tests passed. Updated guidance on efficient use of context. |
 | 2026-12-19 | Paused 3B.5 after the 15-grain cube, slab checks and [one synthetic detector row](results/synthetic/3b5-v1/row.png). See [handoff](docs/HANDOFF.md). |
 | 2026-12-19 | Added [3D mosaicity and a signed geometric subtraction test](docs/reports/s05-volume.md). Compared known geometry with uncertain yield and sparse sheet weights. Retained the 3B.4 stop. |
@@ -13,7 +21,7 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 | 2026-12-18 | Replayed [S05 at 1×1 and projected the continuous slab](docs/reports/s05-interface.md). Compared separated and close angular pairs. Stopped after 3B.2. |
 | 2026-12-18 | Mapped [P05 projection and layer evidence](docs/reports/s05-mixture.md#what-the-projection-replay-checked), illustrated three readings of the same mixture and outlined [3B](docs/ROADMAP.md#3b--inclined-interface-and-layer-sampling). |
 | 2026-12-18 | Completed the [3A S05 mixture study](docs/reports/s05-mixture.md) using TF57 8.1 and four measured layer sources. Verified all 15 P05 assignments and 123 synthetic profiles. |
-| 2026-12-18 | Published main and post-consolidation-2B at 55bd3ab. Completed the local [2C comparison](docs/reports/pct-contrast.md), checked lamellar correspondence and thresholds, and paused for owner review. |
+| 2026-12-18 | Published main and post-consolidation-2B at 55bd3ab. Completed the [2C comparison](docs/reports/pct-contrast.md), later published at 504f09b. |
 | 2026-12-18 | Verified [PCT depth coverage](docs/reports/pct-registration.md#depth-and-lateral-coverage-check) for both fits and prepared the post-consolidation 2B checkpoint. |
 | 2026-12-18 | Replayed the [PCT registration](docs/reports/pct-registration.md), corrected the voxel pitch and compared rigid image refinement on 11 reserved sections. Awaiting review. |
 | 2026-12-18 | Owner closed the strain-gradient investigation. Added the two ID03 papers to the bibliography. |

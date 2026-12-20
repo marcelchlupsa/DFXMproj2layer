@@ -12,6 +12,18 @@ Use the multi-peak layer observations as the principal experimental benchmark an
 
 ## Stages and review points
 
+### Priorities after 3B.5
+
+The owner released work through 4C.4b. Pause for review before 4C.5 and 4C.6.
+
+1. **2D — DFXM stack shear and motor correspondence.** [Diagnostics complete](reports/stack-displacement.md). The [2D.2 comparison](reports/stack-without-shear.md) matched the wider affine's reserved internal agreement using the fixed TF57 shift, rigid pose and axis scaling. Keep native geometry.
+2. **3C — Empirical noise and blind synthetic decomposition.** [Prototype evaluated](reports/s05-blind.md). Shape ambiguity and suppressed drift limit interpretation.
+3. **4A — Experimental projection-only S05 decomposition.** [Limited panel complete](reports/s05-experimental.md). Includes shared-frame, conditional layer and selected PCT comparisons. The [held-neighbor check](reports/s05-experimental.md#withholding-an-adjacent-site) found a modest coverage gain with more unmatched centers.
+4. **4B — Candidate subgrain statistics and depth ordering.** [Completed](reports/s05-populations.md). Compare independent catalogs, matched and unmatched observations, two weighting schemes and conditional PCT evidence.
+5. **4C — PCT spatial interpretation and independent material-path checks.** [4C.1–4C.4 complete](reports/s05-inclined.md) on the owner-selected S05 expansion. [4C.4a/b complete](reports/phase-partitions.md). Preserve competing depth options. Pause before layer scoring.
+
+These priorities refine the later-stage descriptions below. Recommend Astra High for scientific design and Sol High for implementation after specification.
+
 ### 0A · Documentation and interoperability
 
 Completed the [contract draft](DATA_MODEL.md), [PolyProc2 review](INTEROPERABILITY.md), [bibliography](LITERATURE.md), governance and [preservation audit](audits/README.md). The Stage 0B.1 remote check confirmed the published dev branch and pre-consolidation tag.
@@ -55,7 +67,7 @@ The [fixed-pitch and image fits](reports/pct-registration.md) cover the required
 
 ### 2C · Cross-modal registration checks
 
-**Paused after the [2C registration comparison](reports/pct-contrast.md).** The affine test improved lamellar alignment, with substantial shear. Retain the 2B reference. Proposed review with Astra High would check the section geometry and independent correspondences before deciding on calibration or β thresholds. Await owner release.
+**The [2C registration comparison](reports/pct-contrast.md) is complete and published at 504f09b.** The affine test improved lamellar alignment, with substantial shear. Retain the 2B reference. The [2D comparison](reports/stack-displacement.md) found compatible section shifts but substantial residual scale and contrast differences.
 
 Deferred work includes recovering material support and incident-direction chords from independent geometry. Start with transmission exp(−µL) for the total incident chord L. The nominal 120–140 µm diameter targeted roughly 4% transmission at 19 keV. Verify attenuation before inference. A common attenuation factor cannot separate the contributions of populations at different depths. Later consider separate paths to and from the scattering point. Missing β signal alone is insufficient to label α.
 
@@ -67,7 +79,7 @@ The [strain-free cube demonstration](reports/active-benchmarks.md#strain-free-cu
 
 ### 3B · Inclined interface and layer sampling
 
-**3B.1–3B.5 complete.** The [15-grain cube and slab review](reports/grain-cube.md) distinguish angular merging from missing illumination. See the [1×1 and slab report](reports/s05-interface.md), [synthetic sheet comparison](reports/s05-sheets.md) and [error budget](reports/s05-budget.md). Stop before 3C. Recommend Astra High to design noise and threshold controls on release.
+**3B.1–3B.5 complete.** The [15-grain cube and slab review](reports/grain-cube.md) distinguish angular merging from missing illumination. See the [1×1 and slab report](reports/s05-interface.md), [synthetic sheet comparison](reports/s05-sheets.md) and [error budget](reports/s05-budget.md).
 
 The [3D view and signed mixing test](reports/s05-volume.md) extend the interpretation of 3B.4. The 3B.5 cube uses convex grains without fingers. Preserve physical steps and defer GND correction.
 
@@ -76,14 +88,20 @@ The [3D view and signed mixing test](reports/s05-volume.md) extend the interpret
 1. **Define exact geometry.** Begin with a constant-thickness slab. Let x denote transverse position and z depth along a parallel projection ray from 0 to T. Put B on the side x ≥ x₀ + s(z − T/2). For nonzero s the projected overlap is W = |s|T. The B chord fraction is clip(½ + (x − x₀)/W, 0, 1). Use s = 0 as the sharp step control. Reverse s to test the depth-order ambiguity. These synthetic axes need an explicit mapping before any comparison with experimental samz.
 2. **Forward project.** Reuse the normalized 27/28 and 30/31 templates. With equal scattering and uniform illumination the B intensity fraction equals the chord fraction. Set W = 20 µm to reproduce the 3A ramp. Independently integrate ray intersections and check total path and intensity conservation. Then vary the per-length intensity ratio r. The B signal fraction for chord fraction f is rf/(1 − f + rf). Keep absolute intensity too.
 3. **Sample independently.** Compute sheet intersections using a declared section direction and a finite beam profile. Start with the provisional 0.5 µm FWHM and 5 µm interval. Vary spacing and offset relative to the interface. Preserve unsampled gaps. Compare the true continuous projection, a thickness-weighted approximation from sheets and individual sheet measurements. Keep angular templates and masks fixed initially. The PCT affine fit is not a prerequisite.
-4. **Separate errors.** Compare known chord fractions, true signal fractions, assigned domain fractions and reconstructed fractions. Measure interface midpoint and width errors, COM gradient, rank crossover displacement, within-domain drift, missed or merged components and ambiguity. Report unique winners and ties. Compare against both the geometric midpoint and the expected equal-signal point. Hold noise and threshold sweeps for 3C.
+4. **Separate errors.** Compare known chord fractions, true signal fractions, assigned domain fractions and reconstructed fractions. Measure interface midpoint and width errors, COM gradient, rank crossover displacement, within-domain drift, missed or merged components and ambiguity. Report unique winners and ties. Compare against both the geometric midpoint and the expected equal-signal point.
 5. **Review.** Deliver a cross-section with rays and sheets, corresponding angular profiles, and an error plot versus inclination and sampling offset. Check the sharp step, mirrored slopes, the 3A limit and convergence with dense sampling. Stop before experimental inversion.
 
-### Later synthetic tests
+### 3C · Empirical noise and blind decomposition
 
-Proposed follow-ups include noise and threshold sensitivity in 3C, controlled within-population angular gradients and registration uncertainty. Record misses, false joins and localization error. Defer complex many-grain generation, mixture development, phase fields and darkmod.
+[3C.1–3C.3 complete](reports/s05-blind.md). Signed projection fits recovered stable overlapping populations but split asymmetric singles and flattened genuine gradients. Keep DARLING, threshold sensitivity and separate ambiguity records. The [4A pilot](reports/s05-experimental.md) followed. The [4B comparison](reports/s05-populations.md) followed.
 
 ### 4 · Experimental validation
+
+**4B.1–4B.4 complete.** Layer segmentation, projection segmentation, forward correspondence and equal-site versus intensity-weighted comparisons are in the [4B report](reports/s05-populations.md). The 4A spatial reserve has now been scored. Preserve separate, unexamined strips. The owner selected a wider S05 development strip for 4C.
+
+**4C.1–4C.4 complete.** [Edge propagation and direct assignment](reports/s05-inclined.md) reached a small subset of the 25 rows’ eligible observations. Keep the archived 12-count catalog distinct from D20. Preserve both methods.
+
+**4C.4a and 4C.4b complete.** [PCT and synthetic tests](reports/phase-partitions.md) found poor localization of multipeak rays even with perfect β support. Discuss constraints on the length attributable to each angular contribution. The owner reserved 4C.5 multilayer validation and 4C.6 joint reconstruction and statistics for discussion. Recommend Astra High for review. No further stage is released.
 
 For future review, compare peak-count and integrated-intensity coverage on common masks. Compare equivalent section diameters with directional intercepts for lamellae and narrow β regions. Treat the owner's surface versus bulk precipitation interpretation as a hypothesis. Verify sheet width, aperture transmission and registration before comparing the 1 µm 10× sequence with 2× layers. If using different ccmth values by height, account for the change in scattering angle and objective acceptance. Treat unexplained residual intensity as unlocalized until there is independent spatial evidence.
 

@@ -1,5 +1,19 @@
 # Evidence guide
 
+[Stages 4C.4a and 4C.4b](phase-partitions.md) test PCT material scores and challenge depth propagation with full planar α plates in the 15-grain cube.
+
+[Stage 4C.1–4C.4](s05-inclined.md) follows short-path seeds into the S05 strip and compares interval propagation with direct angular assignment.
+
+[Stage 4B](s05-populations.md) links angular populations, checks depth ordering on a lamellar PCT slice and compares subgrain statistics on common support.
+
+[Stage 4A](s05-experimental.md) compares frozen S05 projection fits with finer footprints, layers and selected PCT rays.
+
+[Stage 3C](s05-blind.md) covers empirical S05 background recovery, blind synthetic fits, false splitting and gradient suppression.
+
+The [Stage 2D.2 comparison](stack-without-shear.md) tests inclined sheets and fixed coordinate corrections with shear removed from the PCT fit.
+
+The [Stage 2D comparison](stack-displacement.md) tests DFXM section displacement against TF57 and rigid PCT registration.
+
 The [3B.5 synthetic polycrystal tests](grain-cube.md) follow a ray through five grains and review how slab sampling errors vary with inclination, offset and pitch.
 
 The [3D mosaicity and geometric mixing check](s05-volume.md) distinguishes the true orientation step from the projected COM ramp and tests signed subtraction.

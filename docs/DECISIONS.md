@@ -184,3 +184,39 @@ The owner added angular assignments to D60. Use fixed synthetic φ, μ centers w
 ### D62 · Complete 3B.5 and checkpoint · 2026-12-19
 
 The owner lifted the D61 pause and authorized publication through 3B.5. Reuse verified numerical products, distinguish exploratory work from validation and finalization, and consolidate documentation at checkpoints. Keep the continuous cube example separate from the two-grain sampling controls because the path lengths and profiles differ. See the [review](reports/grain-cube.md). Stop before 3C.
+
+### D63 · Documentation and workflow cleanup · 2026-12-19
+
+The owner authorized documentation cleanup after the synthetic polycrystal checkpoint. The [working agreement](../AGENTS.md) now states standing task permissions and limits routine startup checks. The [development guide](DEVELOPMENT.md) carries detailed workflow guidance. These changes supersede older startup and access procedures where inconsistent, without changing scientific conclusions. D52, D56, D58 and D61 record historical stops that were later released by D55, D57, D60 and D62 respectively. The [roadmap](ROADMAP.md) proposes 2D, 3C and 4A–4C without releasing execution. Stage 2C was published at 504f09b after the 2B tag. The owner intends to retain the historical darfix workspace.
+
+### D64 · Stage 2D coordinate comparison · 2026-12-19
+
+The owner released 2D after D63. Use measured layer heights, the original angular and section splits and global rigid poses. Test signed motor assignments, TF57 excess motion and section-preserving PCT shear separately. The [results](reports/stack-displacement.md) support a common effective displacement under this convention. Rigid-reference sensitivity, the coupled motor readouts, the apparent tilt and remaining scale differences prevent a physical calibration. Preserve native positions and existing transforms. Stop for owner review before adoption or 3C.
+
+### D65 · Stage 2D.2 registration with fixed DFXM coordinates · 2026-12-19
+
+The owner released 2D.2 and prioritized internal feature agreement. Compare pose plus axis scales with fixed native, motor, TF57, PCT and inclined-sheet coordinate models. The fixed TF57 correction matched the wider affine on the reserved sections after axis scaling. Separate that agreement from a calibration of motor motions, pitch or sheet angle. Preserve the native geometry and compare both candidates at owner review. See the [2D.2 report](reports/stack-without-shear.md).
+
+### D66 · Stage 3C projection-only prototype · 2026-12-19
+
+The owner accepted the 2D.2 results and released 3C, superseding the D62 and D64 stops before 3C. Preserve native DARLING observations and 6σ processing. Use signed S05 backgrounds, two empirical flanks and held-out angular prediction on existing synthetic rows. Keep the known-template control separate. The [evaluation](reports/s05-blind.md) recovered stationary mixtures, but a single shoulder frequently split and the estimated centers lost genuine drift. Do not adopt inferred identities or gradients. Stop for owner review before experimental decomposition, publication or any default change.
+
+### D67 · Stage 4A S05 projection pilot · 2026-12-19
+
+The owner released 4A after D66. Freeze projection-only fits before conditional layer and selected PCT comparisons. The open window can rediscover neighboring labels. Retain it alongside the within-domain sensitivity. Keep integral-first and historical height comparisons, ambiguous fits and all native measurements. The [report](reports/s05-experimental.md) records conditional center agreement and limitations. No production adoption. Owner requested save and pause before broader work.
+
+### D68 · Stage 4A spatial sensitivity · 2026-12-19
+
+The owner resumed 4A after D67. Keep the original fits frozen. Withhold one edge neighbor at a time within the saved development panel and compare one-to-one angular matches. The [check](reports/s05-experimental.md#withholding-an-adjacent-site) expands coverage slightly while reducing the matched share of proposed centers. Retain native observations and report both denominators. No broader validation or production change. Stop for owner review.
+
+### D69 · Stage 4B candidate populations and depth ordering · 2026-12-19
+
+The owner released the revised 4B after D68. Link native layer and projection observations separately and retain projection-only contributions. Use the fixed TF57 correction and independent scales for the lamellar PCT comparison, with alternative transforms. I used columns 146–155 as the S05 spatial reserve, with no projection links or donors across its boundaries. The [results](reports/s05-populations.md) support tracking secondary peaks and testing shorter paths as starting points. Decomposition adds modest coverage and does not consistently improve population mean offsets. Retain equal-site and intensity summaries separately. No adoption of physical subgrain identities, material segmentation or direct inversion. Stop for owner review before 4C.
+
+### D70 · S05 inclined bundles and edge propagation · 2026-12-19
+
+The owner released 4C.1–4C.4 on 25 S05 rows and deferred the synthetic polycrystal. Use the archived TF57 projection across rows 88–112, preserve the different D20 baseline separately, and allow PCT candidates at fractional heights between sheets. Keep both population-first and direct hypotheses. The [comparison](reports/s05-inclined.md) found increased reach with neighboring rows but few robust depth assignments. Retain competing candidates and unresolved observations. No change to calibration, material labels, production defaults or subgrain identities. Pause before layer scoring and further statistics.
+
+### D71 · PCT segmentation and full planar partitions · 2026-12-19
+
+The owner released 4C.4a and 4C.4b after D70. Test the owner's five visual bands with both extremes flagged as possible artifacts. Keep soft and edge comparisons alongside the original window. Test β only first, then full planar α plates with equal clear β spacing. I chose planes normal to incident depth and widths 10, 6.25 and 3.125 µm to partition every parent at least once, twice and four times. Preserve parent and child identities under inherited and deliberately displaced angular centers. The [results](reports/phase-partitions.md) reject interpreting a sole reachable label as a unique depth solution. Keep competing candidates. No new scientific defaults. Stop before 4C.5 and 4C.6.
