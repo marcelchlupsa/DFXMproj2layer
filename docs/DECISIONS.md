@@ -240,3 +240,7 @@ The owner released Work Package A with Model C and fixed tomo3 at native nominal
 ### D76 · Synthetic benchmark revision · 2026-12-20
 
 The owner released Work Package B without solver changes. Preserve the historical observations and thresholds. Use the [paired synthetic controls](reports/sudoku-benchmarks.md) to evaluate configurable depth support and resolved-population intensity constraints in the proposed 4C.4f.1. Keep spatial recovery, angular identity, ignorance and competing assignments separate. Neither 3σ nor 6σ is adopted as a new production default.
+
+### D77 · Scoring and observation audit · 2026-12-20
+
+[4C.4e.1 · Scoring and observation audit](reports/observation-audit.md). Use shared physical correspondence. Keep the mirror and weak crop as dependent controls. Signed apertures help isolated profiles but close peaks can exchange signal.

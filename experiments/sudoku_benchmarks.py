@@ -17,7 +17,7 @@ from partition_challenge import GAIN,D,pack
 from sudoku_benchmark_geometry import Fixture,fixtures,BOUNDARY_SLOPE
 from dfxmproj2layer.benchmark_geometry import Detector,centers,coarse_average
 from dfxmproj2layer.benchmark_observations import catalogs,assignments,extend_integrals,signed_aperture
-from dfxmproj2layer.benchmark_scoring import boundary_scores,spatial_scores
+from dfxmproj2layer.benchmark_scoring import boundary_scores,historical_spatial_scores as spatial_scores
 from dfxmproj2layer.scan import object_pixel_um
 from dfxmproj2layer.ray_assignment import interval_ids
 

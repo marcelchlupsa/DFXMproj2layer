@@ -1,6 +1,6 @@
 # Rolling handoff
 
-**Stage 4C.4e complete for owner review.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
+**Stage 4C.4e.1 complete.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
 
 ## Current research state
 
@@ -13,6 +13,8 @@ Stages 2A–2C are complete. The 2C code and report were published in commit `50
 Stages 3A and 3B.1–3B.5 are complete. The [3B.5 cube and slab](reports/grain-cube.md) illustrate merged angular maxima and short chords missed at 5 µm sheet pitch under conditional profiles, equal yield and full acceptance. The owner excluded fingers and deferred GND correction.
 
 ## Resume
+
+**[4C.4e.1 · Scoring and observation audit](reports/observation-audit.md) complete.** Use shared physical correspondence. Keep the mirror and weak crop as dependent controls. Signed apertures help isolated profiles but close peaks can exchange signal. Continue with the released projection-only tracking study.
 
 **Work Package B complete.** Preserve the [benchmark report](reports/sudoku-benchmarks.md), `results/synthetic/work-b-v3` and both frozen suites. Native 1 × 1 at 3σ improved observability but did not generally improve correct recovery. Lower integration thresholds reduced resolved peak intensity bias. The identical-projection boundary pair freezes the depth ambiguity for 4C.4f.1. Review the scope and spatial metrics with Astra High before starting it.
 

@@ -145,3 +145,39 @@ class ObservationTests(unittest.TestCase):
         result,_,adopted = extend_integrals(high,low)
         np.testing.assert_array_equal(result,high["integral"])
         np.testing.assert_array_equal(adopted,[-1,-1])
+
+class PhysicalMatching(unittest.TestCase):
+    def test_large_piece_wins_on_physical_objective(self):
+        truth = np.repeat([0, 1], [90, 10])
+        pred = np.where(np.arange(100) >= 70, 19, -1)
+        s = spatial_scores(truth, pred, truth == 0, 1, [90, 10])
+        self.assertAlmostEqual(s["iou_unweighted"], 1/6)
+        self.assertAlmostEqual(s["historical_iou_volume"], 1/30)
+        self.assertAlmostEqual(s["historical_iou_angular"], .18)
+        self.assertAlmostEqual(s["iou_volume"], .18)
+        self.assertAlmostEqual(s["iou_angular"], .18)
+        self.assertEqual(s["unmatched_true"], 1)
+        self.assertEqual(spatial_scores(truth, pred, truth == 1, 1, [90, 10])["iou_angular"], 0)
+
+    def test_permutation_fragments_joins_and_background(self):
+        t = np.array([0, 0, 0, 1, 1, -1, -1])
+        p = np.array([0, 0, 1, 1, 2, 2, 3])
+        result = []
+        for ids in ([0, 1, 2, 3], [101, 20, 12, 6]):
+            s = spatial_scores(t, np.array(ids)[p], p != 2, [2, 1, 1, 1, 1, 2, 1], [4, 2, 1])
+            self.assertEqual(s["fragmented"], 2)
+            self.assertEqual(s["false_joins"], 1)
+            self.assertEqual(s["extra_predictions"], 2)
+            self.assertEqual(s["samples_missed"], 1)
+            self.assertLessEqual(s["iou_angular"], s["iou_volume"])
+            result.append(s["iou_volume"])
+        np.testing.assert_allclose(result, (3+2/3)/7)
+
+    def test_no_samples_or_intersection(self):
+        for pred in ([-1, -1], [-1, 7]):
+            s = spatial_scores([0, -1], pred, [True, True], 1, [1, 2])
+            self.assertEqual(s["iou_volume"], 0)
+            self.assertEqual(s["iou_angular"], 0)
+            self.assertEqual(s["unmatched_true"], 2)
+        s = spatial_scores(np.array([], int), np.array([], int), [], 1, [])
+        self.assertTrue(np.isnan(s["iou_volume"]))
