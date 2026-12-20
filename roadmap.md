@@ -4,6 +4,7 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 
 | Date | Work completed |
 |---|---|
+| 2026-12-20 | [4C.4d](docs/reports/cylinder.md) compared cylinder and cube. No sampled internal splits recovered. |
 | 2026-12-19 | [4C.4c](docs/reports/phase-path-correction.md) corrected phase-core edge costs and replayed S05. Paused before cylinder experiments. |
 | 2026-12-19 | [4C.4a and 4C.4b](docs/reports/phase-partitions.md) tested PCT edge scores and planar partitions in the synthetic cube. Paused for discussion. |
 | 2026-12-19 | [4C.1–4C.4](docs/reports/s05-inclined.md) tested edge propagation and direct assignment on 25 S05 rows. Paused before layer scoring. |

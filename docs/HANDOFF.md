@@ -1,6 +1,6 @@
 # Rolling handoff
 
-**Stage 4C.4c complete for owner review.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
+**Stage 4C.4d complete.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
 
 ## Current research state
 
@@ -26,6 +26,8 @@ Read [4C](reports/s05-inclined.md) and D70. Preserve results/s05-4c-v2 and revie
 
 Preserve [4C.4a/b](reports/phase-partitions.md), results/s05-4c4a-v1 and synthetic/4c4b-beta-v1, 4c4b-plates-v2 and 4c4b-review-v1. Even perfect β masks allowed false depth continuity. The β-only hybrid achieved 40.8% angular precision at 83.2% coverage.
 
-Read [4C.4c](reports/phase-path-correction.md) and D72. Parallel edges now use minimum cost. At .50, 69,956 S05 voxels changed classes, with −0.32% net candidate β volume. Fixed reach was stable, while reselection could change reach. P05 remains unresolved. Preserve results/s05-4c4c-v3 and review-v2. All 89 tests passed. Review with Astra High before 4C.4d. The [roadmap](ROADMAP.md) records the 100 µm cylinder, finite lamellae, directional propagation, partial occupancy and independent PolyProc2 validation. Future stages await release.
+Read [4C.4c](reports/phase-path-correction.md) and D72. Parallel edges now use minimum cost. At .50, 69,956 S05 voxels changed classes, with −0.32% net candidate β volume. Fixed reach was stable, while reselection could change reach. P05 remains unresolved. Preserve results/s05-4c4c-v3 and review-v2. All 89 tests passed. See the 4c4c tag. The [roadmap](ROADMAP.md) records the 100 µm cylinder, finite lamellae, directional propagation, partial occupancy and independent PolyProc2 validation.
+
+Read [4C.4d](reports/cylinder.md) and D73. Preserve results/synthetic/4c4d-cylinder-v1 and review-v2. All 15 parents survived. At 6.25 µm empirical hybrid correctness increased from 8.8% to 28.8% with no internal depth splits. Continue to 4C.4e only.
 
 The strain-gradient investigation was closed by the owner. Optical calibration and sign uncertainties remain documented in [active benchmarks](reports/active-benchmarks.md). Height-dependent ccmth, 10× layer comparisons, quantitative PCT inversion and production GND correction remain future work. See [decisions](DECISIONS.md), [literature](LITERATURE.md), [data model](DATA_MODEL.md), and [interoperability](INTEROPERABILITY.md) for the relevant task.

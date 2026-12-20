@@ -51,3 +51,5 @@ Reports stay at their original paths. This index distinguishes observations, mod
 | [D22](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/s05_review/README.md) · [D23](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/s05_connect/README.md) | Of 37 selected blends (36 unique source pairs), 19 improved in both shape tests with the offset layer included. Eight also merged in the standard predicted sum. At 0.15° 26 connect somewhere, 18 by short paths. Eleven pass the stricter 0.10° path rule, three also pass both shape checks. Graph chaining, repeated sources, optical response and registration remain confounders. |
 
 The multi-peak layers give the best available spatially resolved comparison. A 0.5 µm FWHM illumination profile sampled about every 5 µm leaves material between measured sheets. Small subgrains can be entirely missed. Dividing FWHM by spacing does not establish a sampled volume fraction. Reconstruction assigns support between sheets by assumption. Keep unobserved, interpolated and observed locations separate.
+
+- [4C.4d · Matched cylinder challenge](cylinder.md)

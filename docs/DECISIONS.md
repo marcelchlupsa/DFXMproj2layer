@@ -224,3 +224,7 @@ The owner released 4C.4a and 4C.4b after D70. Test the owner's five visual bands
 ### D72 · PCT edge cost correction · 2026-12-19
 
 Correct duplicate phase-core edges by retaining the minimum admissible entry cost and make voxel indexing invariant to array layout. The [paired audit](reports/phase-path-correction.md) confirms localized changes around interfaces and shows that seed reselection drives most changes in reach. Preserve the historical 4C.4a products, corrected edge and blend scores and the unchanged controls. The owner set future objectives for cylinder clipping, realistic lamellae, directional and partial-occupancy constraints and independent experimental validation. Record these in the roadmap and pause before 4C.4d.
+
+### D73 · Matched cylinder challenge · 2026-12-20
+
+Preserve archived cube inputs and Sudoku rules. Use center rays for the main [comparison](reports/cylinder.md) and finite detector footprints for a separate flux check. Better seeding across bands does not imply successful internal depth segmentation. Continue only through the authorized morphology benchmark, with local checkpoints and no publication.
