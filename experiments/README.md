@@ -267,3 +267,19 @@ $review = 'results/synthetic/4c4b-review-v2'
 - phase-paths-1 in phase.h5 uses the voxel order of C in s05-4c-v2/rays.h5. Numeric groups under each material method store reselected seeds and assignments in the existing ray convention. Fixed holds sparse direct candidates scored by highest surviving threshold, with the source support restricted to overlapping bins. The five summary counts use levels .3 through .7. Section45 contains the illustrative separate 2D PCT analysis.
 - planar-challenge-1 in challenge.h5 uses µm and degrees. Flatten V,U in C order. D indexes incident depth. Width, angular step and clean or empirical identify a case. Empirical noise_index points to 3C background rows normalized by scan-1/bin4 sigma. Parts, chord length in µm along the diffracted ray, truth, centers and templates belong to simulation and scoring. Truth −1 is outside β. Assignments index local angular observations, with −1 unreached and −2 competing. Hybrid uses both saved path sets. Component −1 is unassigned. The spatial overlap score is separate from angular accuracy. Fragmentation counts true pieces with multiple components each covering ≥5% of the piece. Merges count components overlapping multiple pieces each contributing ≥5% of that component.
 - Review audit.csv counts sampled positions on rays with one or multiple eligible observations. The saved phases, challenges and review have separate JSON hashes. Execution logs are in .dfxm/tmp/4c4*.log.
+
+### Stage 4C.4c
+
+[Phase path correction](../docs/reports/phase-path-correction.md). Use the local interpreter and cache settings above. The audit verifies the phase, ray and section manifests, loads the archived scorer from the `sudoku-method-groundwork1` tag and checks its digest. The pre-correction 4C.4a baseline is in results/s05-4c4a-v1. Running refine_phase.py on current main uses the corrected scorer. Preserve historical products and choose a fresh output path. The recorded audit is results/s05-4c4c-v3 with review-v2. The first two attempts stopped on replay roundoff before coverage metrics were written.
+
+```powershell
+$python = '.\.venv-darling\Scripts\python.exe'
+$run = 'results/s05-4c4c-v4'
+& $python -I -B experiments/reassess_phase.py $run
+& $python -I -B experiments/review_phase_correction.py "$run/review-v1"
+& $python -B -m unittest discover -s tests
+```
+
+- `comparison.h5` uses the saved section image indices and the exact C voxel order in s05-4c-v2/rays.h5 for S05. Mask datasets identify morphological proxies. Score and candidate arrays preserve the old and corrected runs. An assignment of −1 denotes no reached parent, and −2 denotes competition. Peak and depth arrays retain all reached alternatives and their costs.
+- `scores.csv` uses corrected minus original scores and counts changes greater than 3×10⁻⁷ in magnitude. `classifications.csv` and `components.csv` use the full numeric thresholds on native PCT samples or section pixels. `intervals.csv` uses registered ray arc lengths of thresholded bin runs in µm. Interval endpoints in HDF5 are inclusive.
+- `propagation.csv` reports reselected and fixed policies. Candidate voxel denominators are the whole mapped region, eligible rays, and passing bins. Each distinct native voxel is counted once per policy, threshold and model. Observations and voxels retain their original IDs through the archived ray catalog. Local logs are in .dfxm/tmp/4c4c-*.log.

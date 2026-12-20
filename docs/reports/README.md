@@ -1,5 +1,7 @@
 # Evidence guide
 
+[Stage 4C.4c](phase-path-correction.md) corrects PCT edge costs and separates material support changes from seed selection effects.
+
 [Stages 4C.4a and 4C.4b](phase-partitions.md) test PCT material scores and challenge depth propagation with full planar α plates in the 15-grain cube.
 
 [Stage 4C.1–4C.4](s05-inclined.md) follows short-path seeds into the S05 strip and compares interval propagation with direct angular assignment.

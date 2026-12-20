@@ -1,5 +1,7 @@
 # 4C.4a and 4C.4b · PCT contrast and partitioned β grains
 
+**Correction notice.** The archived 4C.4a edge and blend scores summed parallel costs at phase-core sources. Use the [4C.4c report](phase-path-correction.md) for corrected quantitative results and threshold sensitivity. This page retains the original analysis. The separate 4C.4b experiment used perfect β support and is unaffected.
+
 **One accessible angular population can fill the wrong depth interval.** Even with perfect synthetic β support, a single reachable label proved poor evidence of unique depth on multipeak rays. Keep all candidates and abstentions. No production segmentation, layer validation or experimental subgrain statistics were adopted.
 
 [Phase figure](../../results/s05-4c4a-v1/phase.png) · [Partition figure](../../results/synthetic/4c4b-review-v1/partitions.png) · [Audit](../../results/synthetic/4c4b-review-v1/audit.csv) · [Commands and schemas](../../experiments/README.md#phase-and-partition-challenges)

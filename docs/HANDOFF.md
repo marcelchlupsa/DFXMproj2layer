@@ -1,6 +1,6 @@
 # Rolling handoff
 
-**Stages 4C.4a and 4C.4b saved for owner review.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
+**Stage 4C.4c complete for owner review.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
 
 ## Current research state
 
@@ -14,16 +14,18 @@ Stages 3A and 3B.1–3B.5 are complete. The [3B.5 cube and slab](reports/grain-c
 
 ## Resume
 
-The [2D.2 shear-free fit](reports/stack-without-shear.md) with fixed TF57 correction and scales +4.39%, +8.75% and +4.25% matched the wider affine's reserved internal correlation (0.4803 versus 0.4798). See [2D](reports/stack-displacement.md) for the +14.03 µm samx excursion and possible coupling with uz. Preserve native geometry and `stack-v1` and `stack-noshear-v1` under `results/pct_registration/` with their parents.
+The [2D.2 shear-free fit](reports/stack-without-shear.md) matched the wider affine's reserved internal correlation. See [2D](reports/stack-displacement.md) for the +14.03 µm samx excursion. Preserve native geometry and `stack-v1` and `stack-noshear-v1` under `results/pct_registration/` with their parents.
 
 Read [3C](reports/s05-blind.md) and D66. Signed S05 recovery reproduced 42 noise levels. Blind fits recovered G0/G9 at U = 8 µm. At 35σ, 176/360 asymmetric singles split and the recovered slope was only .00008°/µm for an imposed .0040°/µm. Keep the 6σ DARLING baseline. Preserve results/synthetic/3c-v1 and use score-v2 with figures-v2.
 
 Read [4A](reports/s05-experimental.md) and D67. Preserve results/s05-4a-v2. P05 #13 favored one template while its correlated neighbor favored two. Twelve of 37 historical targets admitted internal pairs, nine passed both layer checks and five retained both exact sources across four shifts. The held-neighbor check (D68) slightly increased coverage but reduced match share. Preserve continuity-v1.
 
-Read [4B](reports/s05-populations.md) and D69. Preserve results/s05-4b-v1 including review-v2. Native multipeak tracking gave most of the increased layer coverage. Keep unmatched observations and both weighting schemes. At fixed sheet height detector row orders depths, while projection superposes sheets. Shorter PCT paths had fewer detected peaks. Columns 146–155 have now been scored. Preserve unexamined strips for future evaluation. The owner released 4C.1–4C.4 on rows 88–112.
+Read [4B](reports/s05-populations.md) and D69. Preserve results/s05-4b-v1 including review-v2. Native multipeak tracking gave most of the increased layer coverage. Keep unmatched observations and both weighting schemes. Columns 146–155 have now been scored. Preserve unexamined strips for future evaluation. The owner released 4C.1–4C.4 on rows 88–112.
 
 Read [4C](reports/s05-inclined.md) and D70. Preserve results/s05-4c-v2 and review-v1. Using the archived 12-count projection, row continuity expanded edge reach from 31 to 148 or 150 of 8,832 eligible observations. Nine seeds were conditional. P05 stayed unresolved. Contrast sensitivity limits depth claims. The owner released 4C.4a/b.
 
-Read [4C.4a/b](reports/phase-partitions.md) and D71. Preserve results/s05-4c4a-v1 and synthetic/4c4b-beta-v1, 4c4b-plates-v2 and 4c4b-review-v1 under results. Edge scoring reduced sensitivity with fixed seeds. Even perfect β masks allowed false depth continuity. The β-only hybrid achieved 40.8% angular precision at 83.2% coverage. Full-width α plates isolated interior β pieces. All 86 tests passed. Pause for owner discussion of 4C.5 and 4C.6 with Astra High.
+Preserve [4C.4a/b](reports/phase-partitions.md), results/s05-4c4a-v1 and synthetic/4c4b-beta-v1, 4c4b-plates-v2 and 4c4b-review-v1. Even perfect β masks allowed false depth continuity. The β-only hybrid achieved 40.8% angular precision at 83.2% coverage.
+
+Read [4C.4c](reports/phase-path-correction.md) and D72. Parallel edges now use minimum cost. At .50, 69,956 S05 voxels changed classes, with −0.32% net candidate β volume. Fixed reach was stable, while reselection could change reach. P05 remains unresolved. Preserve results/s05-4c4c-v3 and review-v2. All 89 tests passed. Review with Astra High before 4C.4d. The [roadmap](ROADMAP.md) records the 100 µm cylinder, finite lamellae, directional propagation, partial occupancy and independent PolyProc2 validation. Future stages await release.
 
 The strain-gradient investigation was closed by the owner. Optical calibration and sign uncertainties remain documented in [active benchmarks](reports/active-benchmarks.md). Height-dependent ccmth, 10× layer comparisons, quantitative PCT inversion and production GND correction remain future work. See [decisions](DECISIONS.md), [literature](LITERATURE.md), [data model](DATA_MODEL.md), and [interoperability](INTEROPERABILITY.md) for the relevant task.

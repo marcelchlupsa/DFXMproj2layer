@@ -27,7 +27,8 @@ def phase_scores(v,width):
     if not np.isfinite(width) or width<=0:
         raise ValueError("Positive width required")
     shape = v.shape
-    x = np.pad(v.astype("f"),1,constant_values=np.nan)
+    # Match the neighbor strides to the C-order linear indices below.
+    x = np.ascontiguousarray(np.pad(v.astype("f"),1,constant_values=np.nan))
     a = x.ravel()
     # Do not let exterior partial-volume transitions seed a beta core.
     valid = (a>17.25)&(a<=52.75)
@@ -39,14 +40,22 @@ def phase_scores(v,width):
     index[cells] = np.arange(len(cells))
     n = len(cells)
     links = []
+    source_cost = np.full((2,n),np.inf,dtype=a.dtype)
     for step in np.array(x.strides)//x.itemsize:
         for ds in (step,-step):
             nbr = cells+ds
             use = np.flatnonzero(valid[nbr])
             k = nbr[use]
             penalty = 1+((a[k]-a[cells[use]])/width)**2
-            dest = np.where(beta[k],n,np.where(alpha[k],n+1,index[k]))
-            links.append((dest,use,penalty))
+            # Each phase source represents several physical core voxels.
+            # They are alternative edges. CSR would sum repeated coordinates.
+            for costs,core in zip(source_cost,(beta,alpha)):
+                adjacent = core[k]
+                np.minimum.at(costs,use[adjacent],penalty[adjacent])
+            ordinary = uncertain[k]
+            links.append((index[k[ordinary]],use[ordinary],penalty[ordinary]))
+    phase,cell = np.nonzero(np.isfinite(source_cost))
+    links.append((n+phase,cell,source_cost[phase,cell]))
     i,j,cost = (np.concatenate(y) for y in zip(*links))
     graph = csr_matrix((cost,(i,j)),shape=(n+2,n+2))
     db,da = dijkstra(graph,directed=True,indices=[n,n+1])[:,:n]

@@ -220,3 +220,7 @@ The owner released 4C.1–4C.4 on 25 S05 rows and deferred the synthetic polycry
 ### D71 · PCT segmentation and full planar partitions · 2026-12-19
 
 The owner released 4C.4a and 4C.4b after D70. Test the owner's five visual bands with both extremes flagged as possible artifacts. Keep soft and edge comparisons alongside the original window. Test β only first, then full planar α plates with equal clear β spacing. I chose planes normal to incident depth and widths 10, 6.25 and 3.125 µm to partition every parent at least once, twice and four times. Preserve parent and child identities under inherited and deliberately displaced angular centers. The [results](reports/phase-partitions.md) reject interpreting a sole reachable label as a unique depth solution. Keep competing candidates. No new scientific defaults. Stop before 4C.5 and 4C.6.
+
+### D72 · PCT edge cost correction · 2026-12-19
+
+Correct duplicate phase-core edges by retaining the minimum admissible entry cost and make voxel indexing invariant to array layout. The [paired audit](reports/phase-path-correction.md) confirms localized changes around interfaces and shows that seed reselection drives most changes in reach. Preserve the historical 4C.4a products, corrected edge and blend scores and the unchanged controls. The owner set future objectives for cylinder clipping, realistic lamellae, directional and partial-occupancy constraints and independent experimental validation. Record these in the roadmap and pause before 4C.4d.

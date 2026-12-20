@@ -14,13 +14,13 @@ Use the multi-peak layer observations as the principal experimental benchmark an
 
 ### Priorities after 3B.5
 
-The owner released work through 4C.4b. Pause for review before 4C.5 and 4C.6.
+The owner released work through 4C.4c. Pause for review before 4C.4d and subsequent stages.
 
 1. **2D — DFXM stack shear and motor correspondence.** [Diagnostics complete](reports/stack-displacement.md). The [2D.2 comparison](reports/stack-without-shear.md) matched the wider affine's reserved internal agreement using the fixed TF57 shift, rigid pose and axis scaling. Keep native geometry.
 2. **3C — Empirical noise and blind synthetic decomposition.** [Prototype evaluated](reports/s05-blind.md). Shape ambiguity and suppressed drift limit interpretation.
 3. **4A — Experimental projection-only S05 decomposition.** [Limited panel complete](reports/s05-experimental.md). Includes shared-frame, conditional layer and selected PCT comparisons. The [held-neighbor check](reports/s05-experimental.md#withholding-an-adjacent-site) found a modest coverage gain with more unmatched centers.
 4. **4B — Candidate subgrain statistics and depth ordering.** [Completed](reports/s05-populations.md). Compare independent catalogs, matched and unmatched observations, two weighting schemes and conditional PCT evidence.
-5. **4C — PCT spatial interpretation and independent material-path checks.** [4C.1–4C.4 complete](reports/s05-inclined.md) on the owner-selected S05 expansion. [4C.4a/b complete](reports/phase-partitions.md). Preserve competing depth options. Pause before layer scoring.
+5. **4C — PCT spatial interpretation and independent material-path checks.** [4C.1–4C.4 complete](reports/s05-inclined.md) on the owner-selected S05 expansion. [4C.4a/b](reports/phase-partitions.md) and the [4C.4c correction](reports/phase-path-correction.md) are complete. Preserve competing depth options. Pause before cylindrical tests and layer scoring.
 
 These priorities refine the later-stage descriptions below. Recommend Astra High for scientific design and Sol High for implementation after specification.
 
@@ -101,7 +101,17 @@ The [3D view and signed mixing test](reports/s05-volume.md) extend the interpret
 
 **4C.1–4C.4 complete.** [Edge propagation and direct assignment](reports/s05-inclined.md) reached a small subset of the 25 rows’ eligible observations. Keep the archived 12-count catalog distinct from D20. Preserve both methods.
 
-**4C.4a and 4C.4b complete.** [PCT and synthetic tests](reports/phase-partitions.md) found poor localization of multipeak rays even with perfect β support. Discuss constraints on the length attributable to each angular contribution. The owner reserved 4C.5 multilayer validation and 4C.6 joint reconstruction and statistics for discussion. Recommend Astra High for review. No further stage is released.
+**4C.4a and 4C.4b complete.** [PCT and synthetic tests](reports/phase-partitions.md) found poor localization of multipeak rays even with perfect β support. Discuss constraints on the length attributable to each angular contribution. The owner reserved 4C.5 multilayer validation and 4C.6 joint reconstruction and statistics for discussion.
+
+**4C.4c complete.** The [edge correction](reports/phase-path-correction.md) keeps the minimum core-entry cost. Fixed-source reach is similar to 4C.4a, while seed reselection can materially change reach. Keep the binary and soft controls and the corrected edge and blend alternatives. Review with Astra High before the following proposed work.
+
+- **4C.4d · Cylindrical synthetic benchmark.** Clip the existing polycrystal to a 100 µm diameter and 100 µm height cylinder aligned with specimen height. Report retained parent volumes, the number represented and any near-vanishing remnants. Keep the cube for comparison and match angular populations and noise realizations where meaningful. Investigate sampling near tangential edges. Repeat the existing β-only and partitioned cases before changing assignment rules. Recommend Sol High for implementation and Astra High for scientific review.
+- **4C.4e · More realistic phase morphology.** Test finite, inclined α lamellae. Vary thickness, orientation and spacing to test access to β populations. Later vary subgrain size, size heterogeneity, PCT quality and spatial sampling.
+- **4C.4f and later Sudoku development.** Prioritize native multipeak DARLING observations and defer unresolved peak decomposition. Permit multiple subgrains within a contiguous β interval. Separate angular population identity from physical component identity, including matching angular populations across an α interruption. Projection, layer-stack and PCT connectivity are distinct observations at their respective resolutions. Test independent directional propagation from opposite edges in both detector dimensions, then iterate constraints to convergence, stagnation or oscillation. Test partial occupancy from integrated intensity on equal-yield synthetic data, retaining the roughly constant total attenuation approximation along a given chord. Defer depth-dependent attenuation. Assess maximum-coverage hypotheses supported by a majority of observations, including at 4×4 binning. Preserve alternative hypotheses, confidence and provenance.
+
+Rank reconstruction objectives in this order. First recover the correct angular population at reconstructed voxels, then correct internal boundaries, then spatial connectivity and individual subgrain identity. Maximize credible reconstructed β volume after those objectives. Quantitative intragranular orientation gradients and GND follow.
+
+Retain KAM-seeded PolyProc2 layer-stack segmentation for independent experimental validation. The owner observed several subgrains inside individual β fingers. Layer sampling is sparse along height and provides incomplete spatial evidence. Projection has an outer ccmth scan over nested phi and mu scans, which may permit population-specific strain estimates. Only one corresponding midsection layer ccmth rocking curve is available. Future strain work should separate angular acceptance and missing populations from ray displacement. An eventual target is time-resolved 3D reconstruction from fast in situ projections, constrained by layer stacks before and after the experiment. Methodology development supports the materials science publications.
 
 For future review, compare peak-count and integrated-intensity coverage on common masks. Compare equivalent section diameters with directional intercepts for lamellae and narrow β regions. Treat the owner's surface versus bulk precipitation interpretation as a hypothesis. Verify sheet width, aperture transmission and registration before comparing the 1 µm 10× sequence with 2× layers. If using different ccmth values by height, account for the change in scattering angle and objective acceptance. Treat unexplained residual intensity as unlocalized until there is independent spatial evidence.
 
