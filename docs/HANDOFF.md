@@ -14,6 +14,8 @@ Stages 3A and 3B.1–3B.5 are complete. The [3B.5 cube and slab](reports/grain-c
 
 ## Resume
 
+**Work Package A complete.** The [registered volume export](reports/registered-volumes.md) places all 48 excursion-corrected 2× layers and PCT on a common 0.65 µm grid for MATLAB figure preparation. Preserve the local registered-a-v1 product and fine-pitch demonstration. The stage is independent of Sudoku. Pause before 4C.4f.
+
 The [2D.2 shear-free fit](reports/stack-without-shear.md) matched the wider affine's reserved internal correlation. See [2D](reports/stack-displacement.md) for the +14.03 µm samx excursion. Preserve native geometry and `stack-v1` and `stack-noshear-v1` under `results/pct_registration/` with their parents.
 
 Read [3C](reports/s05-blind.md) and D66. Signed S05 recovery reproduced 42 noise levels. Blind fits recovered G0/G9 at U = 8 µm. At 35σ, 176/360 asymmetric singles split and the recovered slope was only .00008°/µm for an imposed .0040°/µm. Keep the 6σ DARLING baseline. Preserve results/synthetic/3c-v1 and use score-v2 with figures-v2.

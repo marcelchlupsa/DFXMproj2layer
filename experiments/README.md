@@ -287,3 +287,7 @@ $run = 'results/s05-4c4c-v4'
 [4C.4d commands and results](../docs/reports/cylinder.md) use `cylinder_challenge.py` then `review_cylinder.py`. Supply fresh directories under results/synthetic and preserve the 4C.4b archives.
 
 [4C.4e commands and suite](../docs/reports/lamella.md) use `lamella_challenge.py` then `review_lamella.py` with the verified cylinder reference. Preserve the input-only groups, scores and prospective reserved cases. No new solver is authorized.
+
+## Work Package A
+
+Use [the export and verification procedure](../docs/reports/registered-volumes.md) with `export_registered_stack.py` and `pack_registered_stack.m`. The [MATLAB example](../examples/view_tf57_registered.m) opens the v7.3 workspace and generates matched sections. Keep all derived experimental products under ignored results.

@@ -55,3 +55,5 @@ The multi-peak layers give the best available spatially resolved comparison. A 0
 - [4C.4d · Matched cylinder challenge](cylinder.md)
 
 - [4C.4e · Finite and inclined plate benchmark](lamella.md)
+
+- [Work Package A · Registered PCT and TF57 layer volumes](registered-volumes.md)

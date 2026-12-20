@@ -69,6 +69,8 @@ The [fixed-pitch and image fits](reports/pct-registration.md) cover the required
 
 **The [2C registration comparison](reports/pct-contrast.md) is complete and published at 504f09b.** The affine test improved lamellar alignment, with substantial shear. Retain the 2B reference. The [2D comparison](reports/stack-displacement.md) found compatible section shifts but substantial residual scale and contrast differences.
 
+**Work Package A complete.** The [MATLAB publication workspace](reports/registered-volumes.md) uses fixed PCT, Model C and the corrected edge score. The exported nearest-layer angles retain the original layer sampling limitations.
+
 Deferred work includes recovering material support and incident-direction chords from independent geometry. Start with transmission exp(−µL) for the total incident chord L. The nominal 120–140 µm diameter targeted roughly 4% transmission at 19 keV. Verify attenuation before inference. A common attenuation factor cannot separate the contributions of populations at different depths. Later consider separate paths to and from the scattering point. Missing β signal alone is insufficient to label α.
 
 ### 3 · Limited synthetic tests

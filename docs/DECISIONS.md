@@ -232,3 +232,7 @@ Preserve archived cube inputs and Sudoku rules. Use center rays for the main [co
 ### D74 · Finite and inclined plate benchmark · 2026-12-20
 
 The [paired study](reports/lamella.md) separates phase connectivity, parent pieces and angular identities. Keep the original Sudoku implementation frozen. Preserve the development and prospective reserved observations with their provenance. The thin-plate and lost-tip checks require spatial scoring even when both endpoint angles agree. No production defaults changed. Pause before 4C.4f for owner review.
+
+### D75 · Registered experimental figure workspace · 2026-12-20
+
+The owner released Work Package A with Model C and fixed tomo3 at native nominal PCT pitch. Use nearest measured layer and detector pixel for angular values. Preserve the corrected 4C.4c threshold, a separate historical PCT window and positive diffraction as provisional DFXM support. The [MATLAB export](reports/registered-volumes.md) is local. This decision applies to the figure workspace. Calibration and interpretation remain open.

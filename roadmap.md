@@ -4,6 +4,7 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 
 | Date | Work completed |
 |---|---|
+| 2026-12-20 | [Work Package A](docs/reports/registered-volumes.md) exported the excursion-corrected experimental stack and PCT for MATLAB. |
 | 2026-12-20 | [4C.4e](docs/reports/lamella.md) tested finite and inclined plates and nominated paired replay cases. Paused before 4C.4f. |
 | 2026-12-20 | [4C.4d](docs/reports/cylinder.md) compared cylinder and cube. No sampled internal splits recovered. |
 | 2026-12-19 | [4C.4c](docs/reports/phase-path-correction.md) corrected phase-core edge costs and replayed S05. Paused before cylinder experiments. |
