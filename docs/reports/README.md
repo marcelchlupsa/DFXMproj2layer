@@ -53,3 +53,5 @@ Reports stay at their original paths. This index distinguishes observations, mod
 The multi-peak layers give the best available spatially resolved comparison. A 0.5 µm FWHM illumination profile sampled about every 5 µm leaves material between measured sheets. Small subgrains can be entirely missed. Dividing FWHM by spacing does not establish a sampled volume fraction. Reconstruction assigns support between sheets by assumption. Keep unobserved, interpolated and observed locations separate.
 
 - [4C.4d · Matched cylinder challenge](cylinder.md)
+
+- [4C.4e · Finite and inclined plate benchmark](lamella.md)

@@ -228,3 +228,7 @@ Correct duplicate phase-core edges by retaining the minimum admissible entry cos
 ### D73 · Matched cylinder challenge · 2026-12-20
 
 Preserve archived cube inputs and Sudoku rules. Use center rays for the main [comparison](reports/cylinder.md) and finite detector footprints for a separate flux check. Better seeding across bands does not imply successful internal depth segmentation. Continue only through the authorized morphology benchmark, with local checkpoints and no publication.
+
+### D74 · Finite and inclined plate benchmark · 2026-12-20
+
+The [paired study](reports/lamella.md) separates phase connectivity, parent pieces and angular identities. Keep the original Sudoku implementation frozen. Preserve the development and prospective reserved observations with their provenance. The thin-plate and lost-tip checks require spatial scoring even when both endpoint angles agree. No production defaults changed. Pause before 4C.4f for owner review.

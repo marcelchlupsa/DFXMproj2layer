@@ -285,3 +285,5 @@ $run = 'results/s05-4c4c-v4'
 - `propagation.csv` reports reselected and fixed policies. Candidate voxel denominators are the whole mapped region, eligible rays, and passing bins. Each distinct native voxel is counted once per policy, threshold and model. Observations and voxels retain their original IDs through the archived ray catalog. Local logs are in .dfxm/tmp/4c4c-*.log.
 
 [4C.4d commands and results](../docs/reports/cylinder.md) use `cylinder_challenge.py` then `review_cylinder.py`. Supply fresh directories under results/synthetic and preserve the 4C.4b archives.
+
+[4C.4e commands and suite](../docs/reports/lamella.md) use `lamella_challenge.py` then `review_lamella.py` with the verified cylinder reference. Preserve the input-only groups, scores and prospective reserved cases. No new solver is authorized.
