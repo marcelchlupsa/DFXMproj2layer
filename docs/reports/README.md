@@ -61,3 +61,5 @@ The multi-peak layers give the best available spatially resolved comparison. A 0
 - [Work Package B · Synthetic Sudoku benchmarks](sudoku-benchmarks.md)
 
 - [4C.4e.1 · Scoring and observation audit](observation-audit.md)
+
+- [4C.4e.2 · Projected angular tracking](projected-tracks.md)

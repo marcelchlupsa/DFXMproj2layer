@@ -1,6 +1,6 @@
 # Rolling handoff
 
-**Stage 4C.4e.1 complete.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
+**Stage 4C.4e.2 complete for owner review.** The `sudoku-method-groundwork1` checkpoint records the documentation cleanup and 2D through 4C work on main. Numerical products remain local.
 
 ## Current research state
 
@@ -14,7 +14,9 @@ Stages 3A and 3B.1–3B.5 are complete. The [3B.5 cube and slab](reports/grain-c
 
 ## Resume
 
-**[4C.4e.1 · Scoring and observation audit](reports/observation-audit.md) complete.** Use shared physical correspondence. Keep the mirror and weak crop as dependent controls. Signed apertures help isolated profiles but close peaks can exchange signal. Continue with the released projection-only tracking study.
+**[4C.4e.2 · Projected angular tracking](reports/projected-tracks.md) complete.** Keep reciprocal links as the reference and projected identities provisional. The G0/G9 bridge and identical mirrored observations preclude unique depth claims. Stop before 4C.4f.1 pending owner review.
+
+**[4C.4e.1 · Scoring and observation audit](reports/observation-audit.md) complete.** Use shared physical correspondence. Keep the mirror and weak crop as dependent controls. Signed apertures help isolated profiles but close peaks can exchange signal. Preserve results/synthetic/4c4e1-v1 and 4c4e2-v2. Both checkpoints are local. All 127 tests passed.
 
 **Work Package B complete.** Preserve the [benchmark report](reports/sudoku-benchmarks.md), `results/synthetic/work-b-v3` and both frozen suites. Native 1 × 1 at 3σ improved observability but did not generally improve correct recovery. Lower integration thresholds reduced resolved peak intensity bias. The identical-projection boundary pair freezes the depth ambiguity for 4C.4f.1. Review the scope and spatial metrics with Astra High before starting it.
 

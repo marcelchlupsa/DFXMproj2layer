@@ -244,3 +244,7 @@ The owner released Work Package B without solver changes. Preserve the historica
 ### D77 · Scoring and observation audit · 2026-12-20
 
 [4C.4e.1 · Scoring and observation audit](reports/observation-audit.md). Use shared physical correspondence. Keep the mirror and weak crop as dependent controls. Signed apertures help isolated profiles but close peaks can exchange signal.
+
+### D78 · Projected angular tracking · 2026-12-20
+
+[4C.4e.2 · Projected angular tracking](reports/projected-tracks.md). Keep reciprocal links as the reference and projected identities provisional. The G0/G9 bridge and identical mirrored observations preclude unique depth claims.

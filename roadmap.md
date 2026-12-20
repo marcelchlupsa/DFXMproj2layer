@@ -4,6 +4,7 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 
 | Date | Work completed |
 |---|---|
+| 2026-12-20 | [4C.4e.2 · Projected angular tracking](docs/reports/projected-tracks.md). Stop before 4C.4f.1 pending owner review. |
 | 2026-12-20 | [4C.4e.1 · Scoring and observation audit](docs/reports/observation-audit.md). Continue with the released projection-only tracking study. |
 | 2026-12-20 | [Work Package B](docs/reports/sudoku-benchmarks.md) froze paired detector, intensity, sphere and internal-boundary tests. Paused before 4C.4f.1. |
 | 2026-12-20 | [Work Package A](docs/reports/registered-volumes.md) exported the excursion-corrected experimental stack and PCT for MATLAB. |
