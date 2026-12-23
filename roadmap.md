@@ -4,6 +4,14 @@ The [scientific roadmap](docs/ROADMAP.md) is the active plan. The [handoff](docs
 
 | Date | Work completed |
 |---|---|
+| 2026-12-23 | [4C.5](docs/reports/s05-all.md) reconstructed the 25-row S05 strip with all contributing layers under a shared motor-bias assumption. |
+| 2026-12-23 | [S05.cmd](S05.cmd) launches the experimental workbench directly. The [P05 diagram](experiments/workbench/s05-constraints.svg) traces the layer and neighbor constraints. |
+| 2026-12-21 | [S05 internal PCT](docs/reports/s05-sudoku.md#internal-pct-support) added registered PCT views and optional weighted and masked paths. |
+| 2026-12-21 | [S05 linked inspection](docs/reports/s05-sudoku.md#linked-inspection-and-exact-reversals) added directional replay and exact reverse-pair checks. |
+| 2026-12-21 | [Experimental S05 orders](docs/reports/s05-sudoku.md) added crowded-ray proposals and selectable layer priors. |
+| 2026-12-21 | [Row and column reassessment](docs/reports/sudoku-workbench.md#row-and-column-reassessment) added β-only rule tuning and cell-level scoring. |
+| 2026-12-21 | [β-only permutation test](docs/reports/sudoku-workbench.md#contiguous-orders--2026-12-21) added stepwise order elimination for the six-peak pixel. |
+| 2026-12-20 | [4C.4f.1 interactive workbench](docs/reports/sudoku-workbench.md) added linked synthetic gauges, automatic Sudoku steps and local session replay. |
 | 2026-12-20 | [4C.4e.2 · Projected angular tracking](docs/reports/projected-tracks.md). Stop before 4C.4f.1 pending owner review. |
 | 2026-12-20 | [4C.4e.1 · Scoring and observation audit](docs/reports/observation-audit.md). Continue with the released projection-only tracking study. |
 | 2026-12-20 | [Work Package B](docs/reports/sudoku-benchmarks.md) froze paired detector, intensity, sphere and internal-boundary tests. Paused before 4C.4f.1. |

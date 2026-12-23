@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1020" role="img" aria-labelledby="title desc">
+  <title id="title">S05 | What fixes the order along a projection ray?</title>
+  <desc id="desc">At P05, registered layers 27, 29 and 33 suggest local peaks 7, 4 and 5 in increasing depth. Layer 31 has no angular match. Projection areas and registered PCT support define candidate intervals. Neighbor messages and soft layer penalties rank orders. Even layers only evaluate the result.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#47657a" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#007566" d="M0 0L10 5L0 10Z"/></marker>
+    <style>
+      text{font:20px 'Segoe UI',Arial,sans-serif;fill:#163249}
+      .title{font-size:36px;font-weight:700;fill:white}
+      .k{font-size:16px;letter-spacing:1.6px;font-weight:700;fill:#44657c}
+      .h{font-size:24px;font-weight:700}
+      .s{font-size:18px}
+      .b{font-weight:700}
+      .green{fill:#007566}
+      .muted{fill:#526b7c}
+      .warn{fill:#99440f}
+      .card{fill:#fff;stroke:#cbd9e1;stroke-width:1.5}
+      .flow{fill:none;stroke:#47657a;stroke-width:2.6;marker-end:url(#tip)}
+      .sheet{stroke:#549c96;stroke-width:2;stroke-dasharray:8 5}
+      .dot{fill:#007566;stroke:white;stroke-width:3}
+    </style>
+  </defs>
+  <rect width="1500" height="1020" fill="#f1f5f8"/>
+  <rect width="1500" height="112" fill="#11283f"/>
+  <text x="40" y="48" class="title">What fixes the order along a projection ray?</text>
+  <text x="42" y="86" style="fill:#c2e5ea">S05   /   TF57 redo 8.1   ·   4 × 4 detector bins   ·   P05 at column 125, row 100   ·   Outer envelope, nine odd sheets supplied</text>
+  <text class="k" x="40" y="150">01   /   REGISTER THE SHEETS TO ONE PIXEL</text>
+  <text class="k" x="688" y="150">02   /   SCORE THE POSSIBLE ORDERS</text>
+  <rect class="card" x="36" y="168" width="610" height="810" rx="16"/>
+  <text x="62" y="209" class="h">One inclined ray, four sampled depths</text>
+  <text x="62" y="241" class="s muted">Side view at fixed U  ·  Inclination exaggerated</text>
+  <path d="M148 265H588V486H148Z" fill="#edf6f5"/>
+  <path d="M148 287H588M148 347H588M148 397H588M148 457H588" class="sheet"/>
+  <g class="b">
+    <text x="63" y="294">L33</text><text x="63" y="354">L31</text>
+    <text x="63" y="404">L29</text><text x="63" y="464">L27</text>
+  </g>
+  <path d="M148 483L588 263" stroke="#254664" stroke-width="5"/>
+  <circle class="dot" cx="200" cy="457" r="9"/><circle class="dot" cx="320" cy="397" r="9"/>
+  <circle class="dot" cx="540" cy="287" r="9"/>
+  <circle cx="420" cy="347" r="8" fill="white" stroke="#ae551d" stroke-width="3"/>
+  <text class="b green" x="219" y="481">#7</text><text class="b green" x="337" y="422">#4</text>
+  <text class="b green" x="550" y="314">#5</text><text class="s warn" x="436" y="373">No match</text>
+  <path class="flow" d="M148 504H588"/>
+  <text class="s muted" x="367" y="529" text-anchor="middle">Increasing depth D along the incident beam</text>
+  <text class="s" x="62" y="571">Map each layer observation to its nearest projection pixel.</text>
+  <text class="s" x="62" y="598">Compare (φ, μ) centers within a radius of 0.10°.</text>
+  <rect x="60" y="619" width="560" height="36" rx="4" fill="#e5edf3"/>
+  <g class="s b"><text x="73" y="644">Layer</text><text x="197" y="644">D bin</text><text x="309" y="644">Closest Δ</text><text x="476" y="644">Local peak</text></g>
+  <g>
+    <text x="78" y="682">27</text><text x="210" y="682">20</text><text x="312" y="682">0.0413°</text><text class="green b" x="488" y="682">#7</text>
+    <text x="78" y="718">29</text><text x="210" y="718">32</text><text x="312" y="718">0.0256°</text><text class="green b" x="488" y="718">#4</text>
+    <text x="78" y="754">31</text><text x="210" y="754">42</text><text x="312" y="754">0.1463°</text><text class="warn" x="488" y="754">Abstain</text>
+    <text x="78" y="790">33</text><text x="210" y="790">54</text><text x="312" y="790">0.0229°</text><text class="green b" x="488" y="790">#5</text>
+  </g>
+  <rect x="59" y="815" width="562" height="140" rx="10" fill="#e2f4ee"/>
+  <text x="78" y="850" class="h green">#7  →  #4  →  #5</text>
+  <text x="78" y="880" class="s">If the matches identify distinct segments, 19 of the 128</text>
+  <text x="78" y="905" class="s">proposals respect this relative order. The six other peaks</text>
+  <text x="78" y="930" class="s">can interleave. The matches alone give no boundaries.</text>
+
+  <rect class="card" x="684" y="168" width="377" height="148" rx="14"/>
+  <text x="705" y="205" class="h">Projection peaks</text>
+  <text x="705" y="239" class="s">9 eligible DARLING peaks at P05</text>
+  <text x="705" y="267" class="s">Assigned counts set relative lengths</text>
+  <text x="705" y="294" class="s">assuming equal scattering yield.</text>
+  <rect class="card" x="1083" y="168" width="381" height="148" rx="14"/>
+  <text x="1104" y="205" class="h">Registered PCT</text>
+  <text x="1104" y="239" class="s">Outer envelope sets the path.</text>
+  <text x="1104" y="267" class="s">Optional β weighting or masking</text>
+  <text x="1104" y="294" class="s">changes the available material.</text>
+  <path class="flow" d="M870 316V350"/><path class="flow" d="M1275 316V350"/>
+  <rect class="card" x="684" y="352" width="780" height="126" rx="14"/>
+  <text x="706" y="389" class="h">Place one segment per peak along available material</text>
+  <text x="706" y="424" class="s">Up to 6 peaks, try every permutation. For 7–11, neighbors suggest a shortlist.</text>
+  <text x="706" y="452" class="s">P05 starts with 128 of 362,880 possible orders, frozen before layers enter.</text>
+  <path class="flow" d="M870 478V512"/><path class="flow" d="M1275 478V512"/>
+  <path d="M646 578H682" fill="none" stroke="#007566" stroke-width="3" marker-end="url(#teal)"/>
+  <rect x="684" y="514" width="377" height="180" rx="14" fill="#e2f4ee" stroke="#9acfc0"/>
+  <text x="705" y="551" class="h green">Optional layer cost</text>
+  <text x="705" y="584" class="s">Odd sheets 23–39 can vote.</text>
+  <text x="705" y="611" class="s">Penalize distance to the nearest</text>
+  <text x="705" y="638" class="s">compatible segment. One vote per</text>
+  <text x="705" y="665" class="s">sheet, ray and bin. No match skips it.</text>
+  <rect class="card" x="1083" y="514" width="381" height="180" rx="14"/>
+  <text x="1104" y="551" class="h">Neighbor cost</text>
+  <text x="1104" y="584" class="s">Reciprocal links use Δ ≤ 0.10°</text>
+  <text x="1104" y="611" class="s">and profile cosine ≥ 0.30.</text>
+  <text x="1104" y="638" class="s">Favor overlap and shared order</text>
+  <text x="1104" y="665" class="s">across rows and columns.</text>
+  <path class="flow" d="M870 694V728"/><path class="flow" d="M1275 694V728"/>
+  <rect x="684" y="730" width="780" height="114" rx="14" fill="#16354c"/>
+  <g style="fill:white">
+    <text x="706" y="766" class="h" style="fill:white">Reassess all proposals in four directions × three rounds</text>
+    <text x="706" y="798" class="s" style="fill:white">Use layer costs in messages and in the local score. Keep orders within 2 µm</text>
+    <text x="706" y="823" class="s" style="fill:white">equivalent of the best. Assign only agreed bins, provisionally.</text>
+  </g>
+  <path class="flow" d="M1074 844V876" stroke-dasharray="5 4"/>
+  <rect x="684" y="878" width="780" height="100" rx="14" fill="#fff0df" stroke="#edc696"/>
+  <text x="706" y="914" class="h warn">Check only   /   Even sheets 22–38</text>
+  <text x="706" y="943" class="s">At P05 one order survived. Of six held-out observations, four were predicted,</text>
+  <text x="706" y="966" class="s">none matched and two were unresolved. A single survivor can still be wrong.</text>
+  <text x="38" y="1006" class="s muted">Source   /   s05-lines-v2   ·   Ray 3147   ·   D bin pitch 2.655 µm   ·   Layer strength 8 µm equivalent   ·   Peak numbers are local to P05.</text>
+</svg>

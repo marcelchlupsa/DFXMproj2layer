@@ -248,3 +248,31 @@ The owner released Work Package B without solver changes. Preserve the historica
 ### D78 · Projected angular tracking · 2026-12-20
 
 [4C.4e.2 · Projected angular tracking](reports/projected-tracks.md). Keep reciprocal links as the reference and projected identities provisional. The G0/G9 bridge and identical mirrored observations preclude unique depth claims.
+
+### D79 · Interactive synthetic Sudoku · 2026-12-20
+
+The owner released [4C.4f.1 prototyping](reports/sudoku-workbench.md) with slider-controlled automatic decisions and deterministic local session replay. Keep synthetic inclined truth and ideal horizontal layer scans outside inference. Use the linked views to inspect provisional placements, ambiguities and contradictions. No manual assignment, experimental integration or production default change.
+
+### D80 · Contiguous orders · 2026-12-21
+
+The owner released a [β-only permutation test](reports/sudoku-workbench.md#contiguous-orders--2026-12-21). Treat single-segment support per peak and complete detection as conditional assumptions. Separate the order count from peak–depth pairs. Preserve competing solutions and the occupancy comparator. Defer PCT α integration.
+
+### D81 · Reassess depth orders on the synthetic cylinder · 2026-12-21
+
+The owner requested transverse evidence, uncertainty, automated tuning and coverage readouts. The [row and column prototype](reports/sudoku-workbench.md#row-and-column-reassessment) keeps alternative permutations available for reassessment. Use synthetic truth only in calibration and evaluation. Keep the hard comparator, conservative cell boundaries and observed peaks. The penalty, 0.10° scoring tolerance and center-sampling comparison are exploratory. The large row-only gap at (23,7) favored the wrong order. Review boundary and missed-peak errors before extending to S05 or α.
+
+### D82 · Experimental S05 orders and layer priors · 2026-12-21
+
+The owner released the S05 transfer, selectable layer priors if transfer was weak, and expansion beyond six peaks. [Experimental results](reports/s05-sudoku.md) use projection-derived candidate orders for seven to eleven peaks and retain all peak identities. Freeze proposal sets before supplying odd sheets. Use the even sheets for development comparisons. Separate envelope fill and held-out agreement from synthetic accuracy. The assisted P05 order survived a width change but failed its local test. Keep assignments provisional and the α overlay deferred.
+
+### D83 · Linked experimental views and reverse-pair audit · 2026-12-21
+
+The owner requested [S05 views and verification of reverse orders](reports/s05-sudoku.md#linked-inspection-and-exact-reversals). Distinguish proposal symmetry, retained pairs, local face compatibility and whole-map reversal. Only 51 of the 529 unassisted rays with a pair have a pair supported on every usable face. With nine priors the corresponding count is 5 of 69. Keep this as a diagnostic. Preserve the soft costs, all alternatives, the holdout split and the P05 failure.
+
+### D84 · Optional internal PCT support for S05 · 2026-12-21
+
+The owner requested PCT integration, superseding the D82 overlay deferral for experimental S05. [Compare the registered internal paths](reports/s05-sudoku.md#internal-pct-support) with the outer envelope using fixed validation denominators. Keep grayscale, corrected scores, weighted length and masks distinct. The 0.50 mask improved agreement among predictions but reduced recovery. Retain the outer envelope as default, keep all observations and avoid inferring α solely from excluded bins.
+
+### D85 · All-layer S05 proof of concept · 2026-12-23
+
+The owner prioritized [4C.5 reconstruction](reports/s05-all.md) with all contributing sheets before formal withholding. Assume common motor bias at corresponding poses for this test. Revisit differential motion, pivot, translations and footprint before interpreting boundaries. Preserve D82–84 as separate controls. Layer-informed proposals and local boundary adjustments are exploratory. The latter improve fitted agreement while worsening projection integral consistency. Keep both volumes. No production convention or independent accuracy claim follows. Defer segmentation, withholding and temporal transfer.

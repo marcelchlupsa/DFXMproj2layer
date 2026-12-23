@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S05 · Layer priors</title>
+<script src="/s05-views.js" defer></script><script src="/s05.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#18374a;font:15px/1.45 system-ui,sans-serif}
+header{background:#102338;color:white;padding:16px 5%;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+a{color:#91eada}main{max-width:1280px;margin:auto;padding:20px}
+article{background:white;border:1px solid #d6dfe6;padding:17px;border-radius:12px;min-width:0;margin-bottom:14px}
+h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 9px}p{margin:6px 0;color:#506476;font-size:14px}
+button,.pill{display:inline-block;background:#f2f7fb;color:#163852;border:1px solid #c6d5df;border-radius:6px;padding:7px 11px;cursor:pointer;font:inherit}
+button:disabled{opacity:.5;cursor:wait}.primary,.pill:has(:checked){color:white;background:#00756f;border-color:#00756f}
+#choices,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+input{vertical-align:middle;accent-color:#00756f}
+#status{font-size:14px;color:#0e736d}#status.error{color:#b3432f}
+.stats,.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats article{font-size:13px;color:#51667a}.stats b{display:block;font-size:27px;color:#12374c}
+.grid{grid-template-columns:1.15fr 1fr}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:7px 5px;border-bottom:1px solid #e2eaf0}td:first-child,th:first-child{text-align:left}
+th{color:#556f7e}tr.current{background:#d6f2ea}td button{padding:4px;font-size:12px}.scroll{overflow-x:auto}
+.good{color:#006d62;font-weight:bold}.miss{color:#ac463a}#orders{font-family:monospace;white-space:pre-line}
+.bar{display:inline-block;width:75px;background:#e8eef4;height:8px;margin-right:6px}.bar i{background:#12837e;display:block;height:100%}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:10px}}
+main{max-width:1600px;padding:14px 2%}article{padding:13px 15px;margin-bottom:12px}
+h1{font-size:20px}h2{font-size:16px;line-height:1.3}p,.muted,footer{font-size:13px;color:#586d7d}
+header{padding:12px 2%}.line{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:space-between}
+.line h2{margin:0}.line+canvas{margin-top:8px}select,button,.pill{font:inherit;font-size:13px;border:1px solid #c5d4df;background:#f4f8fb;color:#17354c;padding:6px 8px;border-radius:6px}
+label{font-size:13px}select,button{cursor:pointer}button:hover,select:hover{border-color:#10978a}
+.controls{margin:6px 0 0}.stats article{padding:9px 13px}.stats b{font-size:22px}.stats{gap:9px}
+.pair,.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+#toolbar{position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0b253c1c;padding:9px 13px}
+#toolbar .controls{margin:0}#toolbar input{max-width:130px}
+#toolbar b{font-size:14px}.badge{border-radius:4px;background:#dfefef;color:#04675f;padding:4px 7px;font-size:13px}
+canvas{display:block;width:100%;height:232px;cursor:crosshair;touch-action:none}
+#projection,#candidate{height:180px}#volume{cursor:grab}#stripView{height:120px}#pctLegend{font-size:12px}#pctPoint{margin-left:auto}#pctSlice,#gauge{height:276px}
+#profile,#colorKey{height:auto;aspect-ratio:1/1}#colorKey{cursor:default}
+.angular{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6px}
+footer{margin-top:6px;line-height:1.4}.datum{color:#07756d;font-weight:600}
+.half{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:5px 0}.half input{min-width:60px;flex:1}
+#orderList{max-height:206px;overflow:auto;margin-top:7px}.orderRow{display:flex;gap:1px;height:27px;margin-bottom:3px}
+.orderRow button{min-width:0;border:0;padding:0;overflow:hidden;color:#142f45;text-shadow:0 0 3px #fff;border-radius:3px;font-size:12px}
+.orderRow button:first-child{flex:0 0 70px;color:#19384d;text-align:center}
+.orderRow .picked{box-shadow:inset 0 0 0 2px #102338}.orderRow .chosen{background:#107a70;color:white!important;text-shadow:none}
+#matchTable{max-height:238px;overflow:auto}#matchTable tr,#passes tr,#evidence tr,#sheets tr{cursor:pointer}
+tbody tr:hover{background:#eef6f9}#matchTable td,#passes td,#passes th{font-size:12px;padding:5px 4px}
+#passTable{width:100%}#passTable td,#passTable th{padding:5px}
+#note{font-size:12px;color:#8b481b}#stripView{margin-top:6px}
+#orderDetail{font-size:12px;line-height:1.6}#terms{font-variant-numeric:tabular-nums}
+#inspectGrid{grid-template-columns:1fr 1.25fr .95fr}
+#pixel,#orders{overflow-wrap:anywhere}#evidence td{white-space:nowrap}
+#proposal{font-weight:600;font-size:13px}
+dialog{max-width:min(620px,90vw);padding:23px;border:0;border-radius:14px}dialog::backdrop{background:#142737aa}dialog p{margin:12px 0}#close{float:right}
+@media(max-width:1120px){.trio,#inspectGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.trio article:last-child{grid-column:1/-1}#volume{height:250px}}
+@media(max-width:770px){.trio,#inspectGrid,.pair{grid-template-columns:1fr}#toolbar{position:static}#projection,#candidate{height:150px}.stats{gap:5px}main{padding:7px}.stats article{font-size:11px}article{padding:10px}}
+</style></head>
+<body><header><strong>DFXM &nbsp; / &nbsp; S05 · Experimental Sudoku</strong><a href="/s05-constraints.svg" target="_blank" rel="noopener">Constraint diagram ↗</a><a href="/">Synthetic workbench</a></header>
+<main><article>
+<div class="line"><h1>Inspect a projected ray</h1><div><a href="#comparisons" class="datum">Compare runs ↓</a> &nbsp; <button id="saveView">Save view</button> <button id="restoreView">Restore view</button> <button id="guide">Guide</button></div></div>
+<p>TF57 redo 8.1 · 4×4 · rows 88–112 · model C registered PCT · 128 proposals for rays with 7–11 peaks</p>
+<div class="controls"><b>Layer priors</b><div id="choices"></div><span class="muted">Even sheets 22–38 held out</span></div><div class="controls">
+<label>Use PCT <select id="pctMode">
+<option value="0">Outer envelope only</option><option value="-1">Weighted β path</option>
+<option value="0.3">β mask ≥ 0.30</option><option value="0.4">β mask ≥ 0.40</option>
+<option value="0.5">β mask ≥ 0.50</option><option value="0.6">β mask ≥ 0.60</option>
+<option value="0.7">β mask ≥ 0.70</option></select></label>
+<label>Strength <input type="range" min="0" max="32" value="8" id="strength"> <b id="value">8</b> µm equivalent</label>
+<button id="run" class="primary">Run selection</button><button id="none">No layer priors</button>
+<button id="all">All nine</button><button id="sweep">Sweep 0–9 sheets</button><button id="export">Save CSV</button>
+</div>
+<div id="status" role="status"></div></article>
+<div class="stats">
+<article>Envelope filled<b id="fill">—</b>All sampled bins</article>
+<article>Held-out coverage<b id="coverage">—</b>Prediction available</article>
+<article>Angular agreement<b id="agree">—</b>Among predictions</article>
+<article>Held-out recovery<b id="recovery">—</b>Matches / all references</article>
+</div>
+<article id="toolbar"><div class="line"><div class="controls">
+<button id="homeRay">P05</button><button id="pairRay">Next reverse pair</button><button id="reset">Start</button><button id="undo">← Back</button>
+<button id="next" class="primary">Step →</button><button id="round">Round</button><button id="auto">Play</button><button id="finish">Finish</button>
+<input id="pass" type="range" min="0" max="12" value="12" aria-label="Directional pass"><b id="step"></b>
+</div><span id="loc" class="badge"></span><label><input type="checkbox" id="full"> All columns</label></div>
+<div id="note" role="status"></div></article>
+<section class="pair">
+<article><div class="line"><h2>Projection</h2><select id="proj" aria-label="Projection"><option value="dom">Dominant mosaicity</option><option value="com">Whole-profile COM</option><option value="total">Integrated intensity</option><option value="count">Eligible peaks</option><option value="track">Selected track</option></select></div>
+<canvas id="projection" tabindex="0" aria-label="Projection"></canvas>
+<footer id="projectionInfo"></footer></article>
+<article><div class="line"><h2>Remaining candidates</h2><select id="map" aria-label="Remaining candidates"><option value="pairs">Exact reverse pairs</option><option value="supported">Pairs supported on all linked faces</option><option value="counts">Surviving orders</option><option value="places">Peak × depth</option><option value="candidates">Peaks at selected D</option><option value="assigned">Bins filled</option><option value="fraction">Fraction filled</option></select></div>
+<canvas id="candidate" tabindex="0" aria-label="Remaining candidates"></canvas>
+<footer id="mapInfo"></footer></article>
+</section>
+<section class="pair">
+<article><div class="line"><h2>Inclined slice</h2><select id="inclined" aria-label="Inclined slice"><option value="assigned">Provisional mosaic</option><option value="multi">Peaks per bin</option><option value="track">Selected track support</option></select></div>
+<canvas id="gauge" tabindex="0" aria-label="Inclined slice"></canvas><div class="half"><label for="depth">Depth D</label><input type="range" id="depth" min="0" max="100" value="38"><b id="dLabel"></b></div>
+<footer id="gaugeInfo"></footer></article>
+<article><div class="line"><h2>PCT · same inclined slice</h2><select id="pctMap" aria-label="PCT image">
+<option value="gray">Mean grayscale</option><option value="score">Corrected β score</option><option value="mask">Candidate β mask</option><option value="overlay">Mosaic over PCT</option></select></div>
+<canvas id="pctSlice" tabindex="0" aria-label="Registered PCT by column and depth"></canvas>
+<div class="half"><span id="pctLegend"></span><span id="pctPoint" class="badge"></span></div>
+<footer id="pctInfo"></footer></article>
+<article><div class="line"><h2>Measured sheet</h2><select id="layerMap" aria-label="Measured sheet"><option value="mosaic">Dominant mosaicity</option><option value="intensity">Eligible intensity</option><option value="count">Eligible peaks</option><option value="sheetPCT">PCT · mapped gray</option><option value="sheetScore">PCT · mapped β score</option><option value="sheetConflict">Layer vs β mask</option></select></div>
+<canvas id="measured" tabindex="0" aria-label="Measured sheet"></canvas><div class="half"><label for="sheet">Layer</label><input id="sheet" type="range" min="22" max="39" value="30"><b id="sheetLabel"></b><button id="follow">Follow D</button></div>
+<footer id="sheetInfo"></footer></article>
+<article><div class="line"><h2>Registered envelope</h2><button id="recenter">Recenter</button></div>
+<canvas id="volume"></canvas><footer>Drag to rotate the sampled strip. Orange marks the inclined ray, white the selected peak support and teal the measured sheet. Display geometry uses nominal DFXM coordinates.</footer></article>
+</section>
+<section id="inspectGrid" class="trio">
+<article><div class="line"><h2>Angular observations</h2><span id="peakLabel" class="badge"></span></div>
+<div class="angular"><canvas id="profile"></canvas><div><canvas id="colorKey"></canvas><footer>Darfix HSV · φ ↑ µ →</footer></div></div>
+<div class="scroll" id="matchTable"><table><thead><tr><th>ID</th><th>µ°</th><th>φ°</th><th>∑ I</th><th>Cells</th><th>Track</th></tr></thead><tbody id="peakTable"></tbody></table></div><footer id="peakInfo"></footer></article>
+<article><div class="line"><h2>Depth orders</h2><select id="filter" aria-label="Order filter"><option value="live">Surviving</option><option value="paired">Reverse pairs</option><option value="supported">All linked faces</option><option value="all">All proposals</option></select></div>
+<p id="proposal"></p><div id="orderList"></div><footer>Increasing cumulative path → · see the Order strip for physical depth. Select a segment or its cost. † indicates a surviving reverse.</footer>
+<div id="orderDetail"><div id="comparison"></div><p id="terms"></p></div>
+<canvas id="stripView"></canvas><footer id="stripInfo"></footer>
+<h2 style="margin-top:14px">Neighbor support</h2>
+<div class="scroll"><table><thead><tr><th>From</th><th title="Accepted angular links">Links</th><th>Selected</th><th>Reverse</th></tr></thead><tbody id="neighbors"></tbody></table></div>
+<footer>Compatible / retained neighbor orders. A dash means no usable connection. Click a neighbor to visit. Hover to see linked peak IDs.</footer></article>
+<article><div class="line"><h2>Directional passes</h2><span id="pairLabel" class="badge"></span></div>
+<div class="scroll"><table id="passTable"><thead><tr><th>Pass</th><th>Local</th><th>Paired rays</th><th>Dropped</th><th>Reopen</th></tr></thead><tbody id="passes"></tbody></table></div>
+<footer id="passInfo"></footer></article>
+</section>
+<section class="pair">
+<article><div class="line"><h2>Depth × height · selected column</h2>
+<select id="sectionMode" aria-label="Depth section display"><option value="assigned">Provisional mosaic</option>
+<option value="gray">PCT grayscale</option><option value="score">PCT β score</option><option value="overlay">Mosaic over PCT</option></select></div><canvas id="section"></canvas><footer id="sectionInfo"></footer></article>
+<article><h2 id="obsTitle">Measured evidence along this ray</h2><div class="scroll"><table><thead><tr><th>Layer</th><th>D bin</th><th>Measured φ, µ °</th><th>β score</th><th>Peak</th><th>Error °</th><th>Best °</th></tr></thead><tbody id="evidence"></tbody></table></div>
+<footer>Click an observation to select its sheet and D bin. Best is the smallest center error over all eligible local peaks, ignoring depth. Dashes mark missing assignments.</footer></article></section>
+<dialog id="instructions"><button id="close">Close</button><h2>Explore S05</h2>
+<p>The PCT and inclined panels share axes. On Measured sheet, the PCT options sample the nearest registered S05 bin at each layer site inside the strip. Layer vs β mask highlights eligible layer signal in teal where the mask admits it and in rust where it would be excluded. Both use the registered sample span. Grayscale is the mean of the mapped tomo3 centers in each bin. The 4C.4c corrected edge score is a β proxy. Low scores can indicate α, artifacts or partial volume.</p>
+<p>Switch the image freely. To change the inference, choose Use PCT and Run selection. Weighted mode uses 0.10 + 0.90 × score as a relative path weight. A hard mask allocates only above the selected cutoff. Dark rust marks excluded bins. An observation may span separate β runs. Envelope fill and test denominators stay fixed across choices.</p>
+<p>Choose a pixel in either detector map or use the arrow keys on Projection. The inclined panel follows that row. Click the slice to select a column and D bin. The measured panel uses native layer pixels. Only the part projecting into this strip can be selected.</p>
+<p>Click Start to inspect the proposal bank, then Step through +U, −U, +v and −v. Step 0 already includes the projection-derived shortlist on crowded rays. Each pass can reopen orders. Scores are relative costs in µm equivalent, with lower values preferred. The retention margin is 2. An exact reverse flips every peak in an order. Each pair counts once. Singletons are excluded.</p>
+<p>Use Next reverse pair to find opposing solutions. On the all-linked-faces map, this button selects only pairs for which each order has at least one compatible survivor at every usable neighbor. Each direction may use a different neighbor order. This diagnostic leaves the solver unchanged. Click a cost in Depth orders to compare it with its reverse, including rejected reverses. The cost difference is split by direction and prior. Positive values favor the selected order. Neighbor support counts shared-order and overlap compatibility at this step. The directional cost also reflects upstream pixels, soft breaks and feedback. Zero local support can coexist with a surviving order.</p>
+<p>White angular rings are eligible domains. Muted markers denote ineligible domains. Click a peak or table row to highlight its support. Colors map measured angles, with gray for unresolved bins. No experimental truth mosaic is available.</p>
+<p>Only checked odd sheets contribute to a new run. Even sheets always score the display. Run summaries below are final results. Save view stores settings and selection in this browser, without experimental arrays.</p></dialog>
+<div class="grid" id="comparisons"><div>
+<article><h2>Comparison history · final passes</h2><p>Click a row's sheet list to inspect its result. A sweep varies placement and count together.</p>
+<div class="scroll"><table><thead><tr><th>Supplied sheets</th><th>PCT</th><th>Weight</th><th>Fill</th><th>Agree</th><th>Recovery</th></tr></thead><tbody id="history"></tbody></table></div>
+<p id="paired"></p><p id="controls"></p></article>
+<article><h2>Held-out sheets · final passes</h2><div class="scroll"><table><thead><tr><th>Layer</th><th>Peaks</th><th>Predicted</th><th>Hits</th><th>Agreement</th></tr></thead><tbody id="sheets"></tbody></table></div></article>
+</div><div>
+<article><h2>Final P05 summary · column 125, row 100</h2><p id="pixel"></p><p id="orders"></p>
+<p>First three retained orders at most, in increasing depth. Numbers are local projection peak IDs.</p>
+
+
+</article><article><h2>Reading the experiment</h2>
+<p>Agreement counts measured layer peaks within 0.10° in (φ, µ) of the assigned projection peak. Several observations may share a bin. Layers are sparse and registration is conditional. These scores cannot certify grain identity or voxel accuracy.</p>
+<p>The envelope can include internal phase gaps. Each eligible peak gets one segment along cumulative material path with length proportional to its measured area. Empty and ambiguous bins stay unresolved. Crowded rays use a bounded set of candidate orders propagated from adjacent rays.</p>
+<p>Strength sets the cost per supplied site for placing its matched peak far from the measured depth. Zero restores the projection-only result. Unmatched sites cast no vote.</p>
+</article></div></div></main></body></html>

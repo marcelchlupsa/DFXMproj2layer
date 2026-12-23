@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFXM · Inclined-ray workbench</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path fill="none" stroke="#54e2cd" stroke-width="3" d="M3 27 19 36 37 26M3 19 19 28 37 18M3 11 19 20 37 10 21 2Z"/><path stroke="#ffc178" stroke-width="3" d="M3 38 37 2"/></svg>
+<div><b>DFXM</b> <span class="light">/</span> Inclined-ray workbench<small>CuAlMn &nbsp;·&nbsp; β 110 &nbsp;·&nbsp; Synthetic experiment</small></div>
+<div id="status" role="status">Connecting…</div>
+<a style="color:#9cebdc;font-size:14px" href="/s05" target="_blank" rel="noopener">S05 layer priors ↗</a>
+<button id="save">Save session</button><select id="sessions" aria-label="Saved sessions"><option value="">Load session…</option></select>
+<button id="help">Guide</button>
+</header>
+<div class="shell">
+<aside>
+<div class="title">Experiment <button id="defaults">Defaults</button></div>
+<form id="sceneForm">
+<select id="scene" aria-label="Specimen"><option value="plates">Staggered lamellae</option><option value="cylinder">β-only cylinder</option><option value="slab">Inclined boundary</option><option value="weak">Weak-seed crop</option></select>
+<div id="plateControls"></div><div id="slabControls"><label><input type="checkbox" id="reverse"> Mirror depth order</label></div>
+<details id="orientation"><summary>Angular centers</summary><div id="angleControls"></div><label><input type="checkbox" id="custom"> Edit individual parents</label><div id="parents"></div></details>
+<div class="pair"><label>Detector<select id="bin"><option value="4">4 × 4</option><option value="1">1 × 1</option></select></label><label>Detection<select id="cut"><option value="6">6σ</option><option value="3">3σ</option></select></label></div>
+<select id="noise" aria-label="Noise"><option value="empirical">Empirical S05 noise</option><option value="clean">Clean projection</option></select>
+<button class="primary" id="apply">Build experiment</button>
+</form>
+<section><div class="title">Layer scan</div><div id="sheetControls"></div>
+<label><input type="checkbox" id="snap"> Snap to 5 µm sheets</label>
+<button id="follow">Center sheet on gauge</button></section>
+<section><details open><summary>Sudoku rules</summary><form id="rulesForm">
+<select id="continuation" aria-label="Depth continuation"><option value="lines">Row + column · β only</option><option value="orders">Contiguous orders · β only</option><option value="gradual">Gradual displacement</option><option value="overlap">Overlapping intervals</option><option value="fixed">Constant depth</option><option value="relaxed">Relaxed reach</option></select>
+<div id="solverControls"></div>
+<label title="Less conservative at fitted boundaries. Apply rules before optimizing."><input type="checkbox" id="sample_centers"> Sample cell centers</label>
+<label><input type="checkbox" id="lengthRule"> Two-peak length bounds</label>
+<button id="rules">Apply rules &amp; reset steps</button>
+</form></details></section>
+<section id="search" hidden>
+<div class="title">Optimize β cylinder</div>
+<div class="note">Use applied angular links, drift and sampling. Test 48 row + column settings over three rounds.</div>
+<label><input type="checkbox" id="dense"> Maximize filled only</label>
+<div id="penaltyControl"></div>
+<button id="optimize" class="primary">Optimize &amp; apply</button>
+<div class="note" id="scores" aria-live="polite"></div>
+</section>
+<div class="note" id="origin"></div>
+</aside>
+<main>
+<div id="error" role="alert" hidden></div>
+<div class="toolbar"><button id="rowExample">Row 7 example</button><button id="six">Six-peak example</button>
+<div><strong>Sudoku</strong> <span id="step" class="tag">Step 0</span></div>
+<div class="buttons"><button id="undo">↶ Undo</button><button class="primary" id="next">Step →</button><button id="round">Sweep ×4</button><button id="finish">Finish</button><button id="auto">▶ Auto</button><button id="reset">Reset</button></div>
+<div class="stats"><span>Reached<b id="reached">—</b></span><span>Peak × depth<b id="remaining">—</b></span><span>Conflicts<b id="conflicts">—</b></span>
+<span title="Unique reached assignments / all sampled β cells">Filled<b id="filled">—</b></span>
+<span title="Within 0.10° of the synthetic center among filled β cells">Provisional correct<b id="precision">—</b></span></div>
+</div>
+<div class="board">
+<article><h2>Projection <span id="dims"></span></h2>
+<select id="proj" aria-label="Projection display"><option value="mosaic">Dominant mosaicity</option><option value="com">Whole-profile COM</option><option value="intensity">Integrated intensity</option><option value="count">Eligible peak count</option><option value="track">Selected track</option></select>
+<canvas id="projection" tabindex="0" aria-label="Projection map, click or navigate with arrow keys"></canvas>
+<footer id="coord"></footer></article>
+<article><h2>Linked layer <span id="heightHint"></span></h2>
+<select id="layer" aria-label="Layer display"><option value="inclined">Inclined · true gauge mosaic</option><option value="assigned">Inclined · provisional mosaic</option><option value="multiplicity">Inclined · candidates by depth</option><option value="mosaic">Sheet · mosaicity</option><option value="intensity">Sheet · integrated intensity</option><option value="count">Sheet · eligible peaks</option></select>
+<canvas id="layerMap"></canvas><footer id="hit"></footer></article>
+<article><h2>Specimen <span>Drag to rotate</span></h2>
+<div class="inline"><label><input type="checkbox" id="showPlates" checked> α plates</label><button id="home">Recenter</button></div>
+<canvas id="volume"></canvas><footer><i class="orange"></i> Gauge &nbsp; <i class="cyan"></i> Sheet &nbsp; <i class="white"></i> Peak</footer></article>
+<article><h2>Remaining candidates</h2>
+<select id="map" aria-label="Candidate display"><option value="orders" hidden>Surviving orders</option><option value="placements">Peak–depth pairs</option><option value="unresolved">Unresolved peaks</option><option value="candidates">Peaks at selected D</option><option value="provisional">Provisional β cells</option><option value="unobserved">β cells without peaks</option><option value="reached">Reached peaks</option><option value="conflict">Contradictions</option></select>
+<canvas id="candidate"></canvas><footer id="range"></footer></article>
+</div>
+<article id="orderPanel" hidden>
+<h2>Contiguous segments <span id="orderCount"></span></h2>
+<div class="note" id="lineInfo" hidden></div>
+<div id="legend"></div><div id="bars"></div>
+<footer>Increasing D → · scroll for all surviving orders, listed by peak ID. Select a segment to inspect its peak. Colors use measured angles.</footer>
+</article>
+<div class="bottom">
+<article class="inspect"><h2>Angular observations <span id="site"></span></h2>
+<div class="angular"><div><canvas id="profile"></canvas><footer id="profileInfo"></footer></div>
+<div><canvas id="key"></canvas><footer>Darfix HSV · φ ↑ &nbsp; µ →</footer></div></div>
+<div class="table"><table><thead><tr><th>Peak</th><th>µ°</th><th>φ°</th><th>∑ I</th><th>Lower</th><th>Track</th><th>Cells</th></tr></thead><tbody id="peaks"></tbody></table></div>
+<div id="peakInfo" class="note"></div>
+</article>
+<article><h2>Depth × height <label><input type="checkbox" id="truth"> Show parent truth</label></h2>
+<canvas id="section"></canvas>
+<div id="depthControl"></div>
+<canvas id="strips"></canvas><footer id="depthHint"></footer>
+</article>
+<article class="log"><h2>Decision log <span id="rounds"></span></h2>
+<p id="last"></p>
+<div id="deductions"></div><div id="log"></div>
+<div class="note">All placements remain provisional. An unreached single peak can hide missed populations. <b>Coral</b> marks relaxed conflicts.</div>
+</article>
+</div>
+<div class="caption" id="caption"></div>
+</main>
+</div>
+<dialog id="guide"><button id="close">Close</button><h1>Inspect an inclined ray</h1>
+<p>Click a projection or candidate pixel. Arrow keys move the projection cursor. Each (U, v) selects a finite detector footprint centered on H = (v + D sin β) / cos β. Orange marks this gauge. Teal marks the horizontal illuminated sheet.</p>
+<p><b>Linked layer</b> starts on the synthetic inclined U–D section at that v. Its selected column is the full center ray. This is a truth-based inspection aid. Click a depth to center the horizontal sheet there. Choose a Sheet view to see the modeled detector scan. Moving the height control opens the sheet. Click the sheet to pick a new projection pixel. Hidden truth never enters Sudoku.</p>
+<p><b>Angular observations.</b> Select a peak in the table or click its angular profile. A white overlay shows its remaining depth support. Dimmed rows failed DARLING eligibility (fewer than three cells or touching the grid boundary). Integrated counts determine rank. A track can include more than one physical population.</p>
+<p><b>Row 7 example.</b> Step through the β cylinder at (23,7). Steps 3–4 compare every eligible order along linked stretches of each row. Steps 5–6 add both column directions. Inspect the provisional mosaic and compare it with the true gauge mosaic. Every pass can reopen alternatives. A smaller cost gap indicates a closer contest. Gaps are heuristic, with no probability calibration. Conflicts counts hard exclusions only.</p>
+<p><b>Row + column.</b> Column weight scales the vertical evidence. Feedback passes a fraction of the perpendicular evidence to the next line. The margin retains orders within that cost of the best. All settings assume one segment per detected eligible peak. Missing components can bias lengths. By default, both segments touching a boundary cell remain possible. Sample cell centers assigns the segment at the midpoint, retaining partial support if a short segment contains no midpoint. Apply rules before optimizing. This can raise coverage with substantial boundary error.</p>
+<p><b>Scoring.</b> Filled divides uniquely assigned, reached β cells by all β cells. Provisional correct divides assignments within 0.10° in (φ, µ) by filled cells. The optimizer maximizes (correct − penalty × wrong) / β cells, or coverage alone. It uses synthetic labels for calibration. Evaluation rows 16–23 and 48–55 and examples 7 and 43 are excluded from selection. Neighboring rows share observations through propagation.</p>
+<p><b>Six-peak example.</b> Opens the 4×4 β cylinder at (27,43). Every eligible peak occupies one segment, with length proportional to its lower integral. The order sweeps require linked segments to keep their relative order and overlap within the drift allowance. Set drift to zero for strict overlap. Conflicts reopen all orders and exclude the affected rays. More than six peaks or missing material support skips enumeration. Seed path, two-peak and tolerance controls apply only to occupancy mode.</p>
+<p><b>Sudoku.</b> Step first selects linked, short single-run seeds with one eligible peak. Slabs use the field ends. Next, optional length bands keep both orders for two peaks separated by more than 0.4°. Sweeps pass support through reciprocal angular links from left, right, bottom and top. Overlap admits entire intersected β runs. Gradual expands in depth. Relaxed only transfers reach. Conflicting sweeps retry with the affected rays protected.</p>
+<p>Peak–depth pairs count independent allowed cells, not complete reconstructions. Use the depth slider for a single D plane. The strips show β, the selected peak and remaining multiplicity. No peaks means no angular evidence. A singleton is conditional on the observations. Provisional cells require a single remaining, reached observation and no protected conflict. Switch the linked layer between true mosaic, provisional mosaic and depth candidate counts to compare the same section. Dark β on the provisional mosaic is unresolved. The depth–height section resamples the center-ray grid at fixed U. Click a section point to select its ray.</p>
+<p>Build after changing geometry or detection. Apply rules to restart deductions. Save stores the applied settings and current step locally. Loading replays deterministic decisions. Only one experiment is active per server.</p></dialog>
+</body></html>

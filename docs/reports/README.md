@@ -1,5 +1,9 @@
 # Evidence guide
 
+[4C.5 all-layer reconstruction](s05-all.md) maps provisional projection angles to the registered PCT grid and checks consistency with the supplied sheets.
+
+[S05 experimental Sudoku](s05-sudoku.md) tests crowded rays, selectable measured sheets and held-out angular agreement.
+
 [Stage 4C.4c](phase-path-correction.md) corrects PCT edge costs and separates material support changes from seed selection effects.
 
 [Stages 4C.4a and 4C.4b](phase-partitions.md) test PCT material scores and challenge depth propagation with full planar α plates in the 15-grain cube.
@@ -63,3 +67,5 @@ The multi-peak layers give the best available spatially resolved comparison. A 0
 - [4C.4e.1 · Scoring and observation audit](observation-audit.md)
 
 - [4C.4e.2 · Projected angular tracking](projected-tracks.md)
+
+- [4C.4f.1 · Interactive synthetic Sudoku workbench](sudoku-workbench.md)

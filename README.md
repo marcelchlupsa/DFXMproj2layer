@@ -12,6 +12,12 @@ The longer-term questions concern deformation around FCC α precipitates, the ev
 
 ## Explore the results
 
+[4C.5 all-layer S05 reconstruction and figures](docs/reports/s05-all.md)
+
+[Launch the experimental S05 workbench](S05.cmd) · [Constraint diagram](experiments/workbench/s05-constraints.svg) · [Layer priors and PCT](docs/reports/s05-sudoku.md)
+
+[Launch the synthetic Sudoku workbench](Sudoku.cmd) · [Controls, linked layer geometry and model limits](docs/reports/sudoku-workbench.md)
+
 | Question | Analysis |
 | --- | --- |
 | How was the TF57 scan reconstructed? | [DARLING workflow](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/tf57/README.md) and [strain gradient report](https://github.com/marcelchlupsa/DFXMproj2layer/blob/58c60adfa4ef3157fe2a8ec80bb23b33d57962e9/gradient_report/CuAlMn_strain_gradient.pdf) |

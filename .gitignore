@@ -71,3 +71,13 @@ secrets*/
 /private/
 !/.gitignore
 
+# Local Sudoku workbench source only
+!/experiments/workbench/index.html
+!/experiments/workbench/style.css
+!/experiments/workbench/app.js
+!/Sudoku.cmd
+!/S05.cmd
+!/experiments/workbench/s05-constraints.svg
+!/experiments/workbench/s05.html
+!/experiments/workbench/s05.js
+!/experiments/workbench/s05-views.js
